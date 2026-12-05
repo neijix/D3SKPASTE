@@ -1,0 +1,7 @@
+{
+  "start": "./start.sh",
+  "stop": "./stop.sh",
+  "kill": "./kill.sh",
+  "port": 4871,
+  "url": "http://127.0.0.1:4871/preview"
+}

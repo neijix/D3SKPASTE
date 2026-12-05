@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "ServerUnreachable",
+    "message": "The Jira server could not be reached.",
+    "action": "Check the server address and your network, then try again."
+  }
+}

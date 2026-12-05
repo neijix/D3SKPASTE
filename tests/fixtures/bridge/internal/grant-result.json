@@ -1,0 +1,5 @@
+{
+  "type": "grant-result",
+  "origin": "https://jira.example.com",
+  "granted": true
+}

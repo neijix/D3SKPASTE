@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "TableTooLarge",
+    "message": "The table is too large to copy.",
+    "action": "Copy a smaller table."
+  }
+}

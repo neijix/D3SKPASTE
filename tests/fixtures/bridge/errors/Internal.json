@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "Internal",
+    "message": "Something went wrong.",
+    "action": "Try again; if it keeps failing, restart the app."
+  }
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/D3skPaste.App/D3skPaste.App.csproj" />
+    <ProjectReference Include="../../src/D3skPaste.Web/D3skPaste.Web.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>D3skPaste</AssemblyName>
+    <RootNamespace>D3skPaste.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RuntimeIdentifiers>win-x64;osx-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../D3skPaste.Core/D3skPaste.Core.csproj" />
+    <ProjectReference Include="../D3skPaste.Platform/D3skPaste.Platform.csproj" />
+    <ProjectReference Include="../D3skPaste.Web/D3skPaste.Web.csproj" />
+  </ItemGroup>
+  <!-- Updater.props: absent from the public build. -->
+  <ItemGroup Condition="'$(D3skUpdater)' == 'true'">
+    <ProjectReference Include="../../updater/src/D3skPaste.Updater/D3skPaste.Updater.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="../../packaging/icons/tray.png" Link="Assets/tray.png" />
+  </ItemGroup>
+  <Import Project="ShippedFiles/Shipped.targets" />
+</Project>

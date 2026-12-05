@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "ResponseTooLarge",
+    "message": "The Jira server's answer is too large.",
+    "action": "Narrow the query and try again."
+  }
+}

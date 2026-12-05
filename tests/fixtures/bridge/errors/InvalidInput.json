@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "InvalidInput",
+    "message": "That is not a Jira link, a JQL query or an issue key.",
+    "action": "Paste an issue or filter link, a JQL query such as project = ABC AND status = Open, or a key such as ABC-1."
+  }
+}

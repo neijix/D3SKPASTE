@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "ClipboardUnavailable",
+    "message": "The clipboard could not be written; it was left unchanged.",
+    "action": "Close the program that holds the clipboard and try again."
+  }
+}

@@ -1,0 +1,10 @@
+<Project>
+  <!-- The one switch for the in-app updater. Off in this tree: its solution has no updater project and
+       the build needs no private package feed. -->
+  <PropertyGroup>
+    <D3skUpdater>false</D3skUpdater>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(D3skUpdater)' == 'true'">
+    <DefineConstants>$(DefineConstants);D3SK_UPDATER</DefineConstants>
+  </PropertyGroup>
+</Project>

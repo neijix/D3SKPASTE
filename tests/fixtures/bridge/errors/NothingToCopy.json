@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "NothingToCopy",
+    "message": "There is nothing to copy here.",
+    "action": "Right-click a table, an issue or filter link, or select some JQL."
+  }
+}

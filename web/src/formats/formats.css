@@ -1,0 +1,131 @@
+.formats-kind {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.formats-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.formats-field-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.formats-field-row {
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.formats-field-row[data-dragging='true'] {
+  opacity: 0.5;
+}
+
+.formats-field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.formats-field-name {
+  flex: 1 1 8rem;
+  font-weight: 600;
+}
+
+.formats-grip {
+  min-width: 24px;
+  min-height: 24px;
+  color: var(--color-muted);
+  cursor: grab;
+  text-align: center;
+  user-select: none;
+}
+
+.formats-options {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.formats-label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.formats-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+}
+
+.formats-input {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.formats-input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.formats-error {
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.formats-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.formats-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.formats-preview-frame {
+  width: 100%;
+  min-height: 12rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.formats-preview-text {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2);
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: var(--text-sm) / 1.4 var(--font-mono);
+  white-space: pre-wrap;
+}
+
+.formats-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

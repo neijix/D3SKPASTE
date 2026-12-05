@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "FrameNotReadable",
+    "message": "The table is in a frame this extension cannot read.",
+    "action": "Open the frame's page on its own, or copy from a page of a configured server."
+  }
+}

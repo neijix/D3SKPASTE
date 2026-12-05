@@ -1,0 +1,4 @@
+{
+  "type": "origins-changed",
+  "origins": ["https://jira.example.com", "http://localhost:8080"]
+}

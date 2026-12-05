@@ -1,0 +1,6 @@
+{
+  "type": "frame-choice",
+  "requestId": "r1",
+  "frameId": 3,
+  "origin": "https://jira.example.com"
+}

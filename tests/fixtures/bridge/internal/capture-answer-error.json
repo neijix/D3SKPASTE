@@ -1,0 +1,8 @@
+{
+  "type": "capture-answer",
+  "requestId": "r1",
+  "origin": "https://gadgets.example.net",
+  "rightClicked": true,
+  "table": null,
+  "error": {"code": "FrameNotReadable", "origin": "https://gadgets.example.net"}
+}

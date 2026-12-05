@@ -1,0 +1,5 @@
+My <b>gadget</b>
+Key	Done
+ABC-1	▪▪▪▪▪▪▪▪▪▫▫▫▫▫▫▫▫▫▫▫
+-	ab
+Source	https://jira.example.com/secure/Dashboard.jspa?selectPageId=1

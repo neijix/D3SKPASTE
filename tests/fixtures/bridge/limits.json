@@ -1,0 +1,7 @@
+{
+  "_note": "The numbers of Constants.cs that the extension needs; BridgeContractTests pins them equal.",
+  "version": 1,
+  "maxRequestBytes": 1048576,
+  "maxAnswerBytes": 262144,
+  "maxCapturedRows": 500
+}

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "action": "copy",
+  "click": {"pageUrl":"https://jira.example.com/jira/secure/Dashboard.jspa","selection":null,"link":null,"table":null,"tableError":{"code":"NoTable","origin":"https://jira.example.com"}}
+}

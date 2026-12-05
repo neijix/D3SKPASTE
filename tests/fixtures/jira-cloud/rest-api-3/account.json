@@ -1,0 +1,16 @@
+{
+  "self": "https://example.atlassian.net/rest/api/3/user?accountId=000000:00000000-0000-4000-8000-000000000001",
+  "accountId": "000000:00000000-0000-4000-8000-000000000001",
+  "accountType": "atlassian",
+  "emailAddress": "user@example.com",
+  "avatarUrls": {
+    "48x48": "https://example.atlassian.net/avatar/user-1.png?size=48x48",
+    "24x24": "https://example.atlassian.net/avatar/user-1.png?size=24x24",
+    "16x16": "https://example.atlassian.net/avatar/user-1.png?size=16x16",
+    "32x32": "https://example.atlassian.net/avatar/user-1.png?size=32x32"
+  },
+  "displayName": "Sample User 1",
+  "active": true,
+  "timeZone": "Etc/UTC",
+  "locale": "en_US"
+}

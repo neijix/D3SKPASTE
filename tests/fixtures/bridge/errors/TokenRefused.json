@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "TokenRefused",
+    "message": "The server refused the token.",
+    "action": "Check the email and token of this server in settings, then test it."
+  }
+}

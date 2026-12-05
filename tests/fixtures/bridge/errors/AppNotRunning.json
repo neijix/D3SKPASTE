@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "AppNotRunning",
+    "message": "D3SKPASTE is not running.",
+    "action": "Start D3SKPASTE from the Start menu or the Applications folder, then try again."
+  }
+}

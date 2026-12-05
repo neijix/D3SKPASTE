@@ -1,0 +1,37 @@
+<Project>
+  <!--
+    The publish layout of the app:  D3skPaste(.exe), D3skPasteHost(.exe), web/ (the pages), extension/ (the
+    variant of this build's identity: installed or dev). A clean `dotnet publish` builds the pages and the extension
+    itself and fails loudly when one is missing. ShippedFrontendBuild=false skips the npm builds only (the checks stay).
+  -->
+  <PropertyGroup>
+    <ShippedFrontendBuild Condition="'$(ShippedFrontendBuild)' == ''">true</ShippedFrontendBuild>
+    <ShippedWebSource Condition="'$(ShippedWebSource)' == ''">$(RepoRoot)dist/web/</ShippedWebSource>
+    <ShippedExtensionSource Condition="'$(ShippedExtensionSource)' == ''">$(RepoRoot)dist/extension/$(D3skIdentity)/</ShippedExtensionSource>
+  </PropertyGroup>
+
+  <Target Name="BuildShippedFrontend" BeforeTargets="ComputeResolvedFilesToPublishList" Condition="'$(ShippedFrontendBuild)' == 'true'">
+    <Exec Command="npm ci" WorkingDirectory="$(RepoRoot)web" Condition="!Exists('$(RepoRoot)web/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(RepoRoot)web" />
+    <Exec Command="npm ci" WorkingDirectory="$(RepoRoot)extension" Condition="!Exists('$(RepoRoot)extension/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(RepoRoot)extension" EnvironmentVariables="D3SKPASTE_EXT_VARIANT=$(D3skIdentity)" />
+  </Target>
+
+  <Target Name="ShipFrontend" BeforeTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="BuildShippedFrontend">
+    <Error Condition="!Exists('$(ShippedWebSource)index.html')" Text="The built pages are missing: $(ShippedWebSource)index.html. Run 'npm run build' in web/." />
+    <Error Condition="!Exists('$(ShippedExtensionSource)manifest.json')" Text="The built extension ($(D3skIdentity)) is missing: $(ShippedExtensionSource)manifest.json. Run 'npm run build' in extension/ with D3SKPASTE_EXT_VARIANT=$(D3skIdentity)." />
+    <ItemGroup>
+      <ShippedWebFile Include="$(ShippedWebSource)**" />
+      <ShippedExtensionFile Include="$(ShippedExtensionSource)**" />
+      <ResolvedFileToPublish Include="@(ShippedWebFile)" RelativePath="web/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(ShippedExtensionFile)" RelativePath="extension/%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The native host beside the app, in the same folder: the app registers and starts it from there. -->
+  <Target Name="PublishHostBesideApp" AfterTargets="Publish">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)../../D3skPaste.NativeHost/D3skPaste.NativeHost.csproj"
+             Targets="Restore;Publish"
+             Properties="PublishDir=$(PublishDir);Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);NoWarn=NETSDK1194" />
+  </Target>
+</Project>

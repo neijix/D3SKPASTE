@@ -1,0 +1,115 @@
+.servers .server-list {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.servers .server-item {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.servers .meta,
+.servers .hint {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.servers .badge {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.servers .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.servers .server-form {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin-top: var(--space-3);
+}
+
+.servers .field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.servers input:not([type='checkbox']),
+.servers select {
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.servers .check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.servers .warning {
+  padding: var(--space-3);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius);
+  background: var(--color-danger-bg);
+}
+
+.servers .warning p {
+  margin: 0 0 var(--space-2);
+}
+
+.servers button.primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.servers button.danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.servers button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.servers .notice-info,
+.servers .test-result {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.servers .test-result.ok {
+  border-color: var(--color-accent);
+}
+
+.servers .test-result.bad {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.servers .test-result p {
+  margin: 0;
+}

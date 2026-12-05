@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "action": "copy",
+  "click": {"pageUrl":"https://jira.example.com/jira/secure/Dashboard.jspa","selection":null,"link":null,"table":{"title":"Sprint progress","sourceUrl":"https://jira.example.com/jira/secure/Dashboard.jspa?selectPageId=10000","rows":[{"cells":[{"runs":[{"kind":"Text","text":"Key"}],"isHeader":true,"progress":null,"colSpan":1,"rowSpan":1},{"runs":[{"kind":"Text","text":"Done"}],"isHeader":true,"progress":null,"colSpan":1,"rowSpan":1}]},{"cells":[{"runs":[{"kind":"Link","text":"ABC-1","href":"https://jira.example.com/jira/browse/ABC-1"}],"isHeader":false,"progress":null,"colSpan":1,"rowSpan":1},{"runs":[{"kind":"Text","text":"60%"}],"isHeader":false,"progress":60,"colSpan":1,"rowSpan":1}]}]},"tableError":null}
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "MalformedMessage",
+    "message": "The request was not understood.",
+    "action": "Reload the extension and try again."
+  }
+}

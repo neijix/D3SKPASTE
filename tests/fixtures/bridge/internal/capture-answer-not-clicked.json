@@ -1,0 +1,8 @@
+{
+  "type": "capture-answer",
+  "requestId": "r1",
+  "origin": "https://jira.example.com",
+  "rightClicked": false,
+  "table": null,
+  "error": null
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "UnknownAction",
+    "message": "The app does not know that request.",
+    "action": "Update the app and the extension to the same version."
+  }
+}

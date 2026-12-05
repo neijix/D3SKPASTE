@@ -1,0 +1,156 @@
+{
+  "expand": "schema,names",
+  "startAt": 0,
+  "maxResults": 2,
+  "total": 51953,
+  "issues": [
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10140",
+      "self": "https://jira.example.com/rest/api/2/issue/10140",
+      "key": "SAMPLE-1",
+      "fields": {
+        "summary": "Sample summary with \"quotes\" & an ampersand",
+        "issuetype": {
+          "self": "https://jira.example.com/rest/api/2/issuetype/1",
+          "id": "1",
+          "description": "A problem which impairs or prevents the functions of the product.",
+          "iconUrl": "https://jira.example.com/secure/viewavatar?size=xsmall&avatarId=51493&avatarType=issuetype",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 51493
+        },
+        "created": "2002-02-08T04:39:00.000+0000",
+        "reporter": {
+          "self": "https://jira.example.com/rest/api/2/user?username=user-1",
+          "key": "JIRAUSER10001",
+          "name": "user-1",
+          "avatarUrls": {
+            "48x48": "https://jira.example.com/avatar/user-1.png?size=48x48",
+            "24x24": "https://jira.example.com/avatar/user-1.png?size=24x24",
+            "16x16": "https://jira.example.com/avatar/user-1.png?size=16x16",
+            "32x32": "https://jira.example.com/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "assignee": {
+          "self": "https://jira.example.com/rest/api/2/user?username=user-1",
+          "key": "JIRAUSER10001",
+          "name": "user-1",
+          "avatarUrls": {
+            "48x48": "https://jira.example.com/avatar/user-1.png?size=48x48",
+            "24x24": "https://jira.example.com/avatar/user-1.png?size=24x24",
+            "16x16": "https://jira.example.com/avatar/user-1.png?size=16x16",
+            "32x32": "https://jira.example.com/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "priority": {
+          "self": "https://jira.example.com/rest/api/2/priority/4",
+          "iconUrl": "https://jira.example.com/images/icons/priorities/low.svg",
+          "name": "Low",
+          "id": "4"
+        },
+        "updated": "2025-03-03T09:09:29.000+0000",
+        "labels": [
+          "sample-label-a"
+        ],
+        "status": {
+          "self": "https://jira.example.com/rest/api/2/status/6",
+          "description": "Work on this issue is complete.\r\n\r\nIf it’s fixed in a Server product, the resolution will be ‘Fixed’ and the Fix Version field will indicate the product version that contains the fix.\r\n\r\nIf no code changes were required, the resolution will be ‘Duplicate', 'Won't fix', 'Handled by support', 'Timed out', or similar.",
+          "iconUrl": "https://jira.example.com/images/icons/statuses/closed.png",
+          "name": "Closed",
+          "id": "6",
+          "statusCategory": {
+            "self": "https://jira.example.com/rest/api/2/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "success",
+            "name": "Done"
+          }
+        }
+      },
+      "renderedFields": null
+    },
+    {
+      "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+      "id": "10141",
+      "self": "https://jira.example.com/rest/api/2/issue/10141",
+      "key": "SAMPLE-2",
+      "fields": {
+        "summary": "Sample <b>markup</b> in a summary – café ünïcode 測試",
+        "issuetype": {
+          "self": "https://jira.example.com/rest/api/2/issuetype/1",
+          "id": "1",
+          "description": "A problem which impairs or prevents the functions of the product.",
+          "iconUrl": "https://jira.example.com/secure/viewavatar?size=xsmall&avatarId=51493&avatarType=issuetype",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 51493
+        },
+        "created": "2002-02-08T04:39:00.000+0000",
+        "reporter": {
+          "self": "https://jira.example.com/rest/api/2/user?username=user-1",
+          "key": "JIRAUSER10001",
+          "name": "user-1",
+          "avatarUrls": {
+            "48x48": "https://jira.example.com/avatar/user-1.png?size=48x48",
+            "24x24": "https://jira.example.com/avatar/user-1.png?size=24x24",
+            "16x16": "https://jira.example.com/avatar/user-1.png?size=16x16",
+            "32x32": "https://jira.example.com/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "assignee": {
+          "self": "https://jira.example.com/rest/api/2/user?username=user-1",
+          "key": "JIRAUSER10001",
+          "name": "user-1",
+          "avatarUrls": {
+            "48x48": "https://jira.example.com/avatar/user-1.png?size=48x48",
+            "24x24": "https://jira.example.com/avatar/user-1.png?size=24x24",
+            "16x16": "https://jira.example.com/avatar/user-1.png?size=16x16",
+            "32x32": "https://jira.example.com/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "priority": {
+          "self": "https://jira.example.com/rest/api/2/priority/4",
+          "iconUrl": "https://jira.example.com/images/icons/priorities/low.svg",
+          "name": "Low",
+          "id": "4"
+        },
+        "updated": "2019-03-27T23:41:46.000+0000",
+        "labels": [
+          "sample-label-b",
+          "sample-label-a"
+        ],
+        "status": {
+          "self": "https://jira.example.com/rest/api/2/status/6",
+          "description": "Work on this issue is complete.\r\n\r\nIf it’s fixed in a Server product, the resolution will be ‘Fixed’ and the Fix Version field will indicate the product version that contains the fix.\r\n\r\nIf no code changes were required, the resolution will be ‘Duplicate', 'Won't fix', 'Handled by support', 'Timed out', or similar.",
+          "iconUrl": "https://jira.example.com/images/icons/statuses/closed.png",
+          "name": "Closed",
+          "id": "6",
+          "statusCategory": {
+            "self": "https://jira.example.com/rest/api/2/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "success",
+            "name": "Done"
+          }
+        }
+      },
+      "renderedFields": null
+    }
+  ],
+  "warningMessages": null,
+  "names": null,
+  "schema": null
+}

@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/D3skPaste.App/D3skPaste.App.csproj" />
+    <Project Path="src/D3skPaste.Contracts/D3skPaste.Contracts.csproj" />
+    <Project Path="src/D3skPaste.Core/D3skPaste.Core.csproj" />
+    <Project Path="src/D3skPaste.NativeHost/D3skPaste.NativeHost.csproj" />
+    <Project Path="src/D3skPaste.Platform/D3skPaste.Platform.csproj" />
+    <Project Path="src/D3skPaste.Web/D3skPaste.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/D3skPaste.App.Tests/D3skPaste.App.Tests.csproj" />
+    <Project Path="tests/D3skPaste.Core.Tests/D3skPaste.Core.Tests.csproj" />
+    <Project Path="tests/D3skPaste.NativeHost.Tests/D3skPaste.NativeHost.Tests.csproj" />
+    <Project Path="tests/D3skPaste.Platform.Tests/D3skPaste.Platform.Tests.csproj" />
+    <Project Path="tests/D3skPaste.Web.Tests/D3skPaste.Web.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IconBuilder/IconBuilder.csproj" />
+  </Folder>
+</Solution>

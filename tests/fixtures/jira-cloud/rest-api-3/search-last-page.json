@@ -1,0 +1,14 @@
+{
+  "issues": [
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "56115",
+      "self": "https://example.atlassian.net/rest/api/3/issue/56115",
+      "key": "DEMO-1",
+      "fields": {
+        "summary": "Sample summary with \"quotes\" & an ampersand"
+      }
+    }
+  ],
+  "isLast": true
+}

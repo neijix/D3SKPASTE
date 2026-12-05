@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "NoTable",
+    "message": "No table was found under the cursor.",
+    "action": "Right-click inside a table."
+  }
+}

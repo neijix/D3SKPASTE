@@ -1,0 +1,31 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tray="using:D3skPaste.App.Tray"
+             x:Class="D3skPaste.App.App"
+             x:DataType="tray:TrayViewModel"
+             RequestedThemeVariant="Default">
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon ToolTipText="D3SKPASTE">
+        <NativeMenu.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="{Binding ErrorMessage}" IsVisible="{Binding HasError}" IsEnabled="False" />
+            <NativeMenuItem Header="Preview" Command="{Binding PreviewCommand}" />
+            <NativeMenuItem Header="Settings" Command="{Binding SettingsCommand}" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Start at login" ToggleType="CheckBox"
+                            IsChecked="{Binding StartAtLogin, Mode=OneWay}"
+                            Command="{Binding ToggleStartAtLoginCommand}" />
+            <NativeMenuItem Header="{Binding VersionText}" IsEnabled="False" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Quit" Command="{Binding QuitCommand}" />
+          </NativeMenu>
+        </NativeMenu.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+</Application>

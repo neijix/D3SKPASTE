@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "HttpNotAllowed",
+    "message": "This server uses plain http, which is not allowed.",
+    "action": "Use https, or allow http for this server in settings."
+  }
+}

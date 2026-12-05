@@ -1,0 +1,42 @@
+/* Design tokens: the only place colors, spacing, radii and type sizes are defined. */
+:root {
+  color-scheme: light dark;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --radius: 6px;
+
+  --color-bg: #ffffff;
+  --color-surface: #f4f5f7;
+  --color-text: #172b4d;
+  --color-muted: #505f79;
+  --color-border: #c1c7d0;
+  --color-accent: #0052cc;
+  --color-on-accent: #ffffff;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fdecea;
+  --color-focus: #0052cc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #161a21;
+    --color-surface: #1f2530;
+    --color-text: #e6e9ef;
+    --color-muted: #a3acba;
+    --color-border: #3a4252;
+    --color-accent: #7ab0ff;
+    --color-on-accent: #0b1020;
+    --color-danger: #ffb4ab;
+    --color-danger-bg: #3b1a18;
+    --color-focus: #7ab0ff;
+  }
+}

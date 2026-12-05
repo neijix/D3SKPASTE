@@ -1,0 +1,43 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Updater.props" />
+  <!-- Single place for the version, product name and repository URL. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Product>D3SKPASTE</Product>
+    <RepositoryUrl>https://github.com/neijix/D3SKPASTE</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <!-- Build identity: dev for any source run; only release.json sets installed. -->
+    <D3skIdentity Condition="'$(D3skIdentity)' == ''">dev</D3skIdentity>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <RepoRoot>$([MSBuild]::EnsureTrailingSlash('$(MSBuildThisFileDirectory)'))</RepoRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="RepositoryUrl" Value="$(RepositoryUrl)" />
+    <AssemblyMetadata Include="D3skIdentity" Value="$(D3skIdentity)" />
+  </ItemGroup>
+  <ItemGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+  </ItemGroup>
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <!-- Shared fakes and samples, for the test projects that see Core. -->
+  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('D3skPaste.')) And $(MSBuildProjectName.EndsWith('.Tests')) And '$(MSBuildProjectName)' != 'D3skPaste.Updater.Tests'">
+    <Compile Include="$(MSBuildThisFileDirectory)tests/Shared/**/*.cs" LinkBase="Shared" />
+  </ItemGroup>
+</Project>

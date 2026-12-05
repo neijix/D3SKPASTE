@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/D3skPaste.Platform/D3skPaste.Platform.csproj" />
+  </ItemGroup>
+</Project>

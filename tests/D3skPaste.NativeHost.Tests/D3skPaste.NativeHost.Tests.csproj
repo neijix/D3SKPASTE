@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/D3skPaste.NativeHost/D3skPaste.NativeHost.csproj" />
+  </ItemGroup>
+</Project>

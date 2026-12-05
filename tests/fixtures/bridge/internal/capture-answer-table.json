@@ -1,0 +1,8 @@
+{
+  "type": "capture-answer",
+  "requestId": "r1",
+  "origin": "https://jira.example.com",
+  "rightClicked": true,
+  "table": {"title": "Sprint progress", "sourceUrl": "https://jira.example.com/jira/secure/Dashboard.jspa", "rows": [{"cells": [{"runs": [{"kind": "Text", "text": "Key"}], "isHeader": true, "progress": null, "colSpan": 1, "rowSpan": 1}]}]},
+  "error": null
+}

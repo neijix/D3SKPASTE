@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "ok": true,
+  "origins": ["https://jira.example.com", "https://team.atlassian.net", "http://localhost:8080"]
+}

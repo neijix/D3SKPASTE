@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "NotFound",
+    "message": "Not found, or your account cannot see it.",
+    "action": "Check the key and the server, and that your account can open the issue."
+  }
+}

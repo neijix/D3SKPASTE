@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "NoDefaultServer",
+    "message": "No default Jira server is set.",
+    "action": "Choose a default server in settings, or paste a full link."
+  }
+}

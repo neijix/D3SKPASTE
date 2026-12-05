@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "action": "copy",
+  "click": {"pageUrl":"https://jira.example.com/jira/secure/Dashboard.jspa","selection":"project = ABC AND status = Open","link":"https://jira.example.com/jira/browse/ABC-2","table":null,"tableError":{"code":"FrameNotReadable","origin":"https://gadgets.example.net"}}
+}

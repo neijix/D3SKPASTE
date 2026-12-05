@@ -1,0 +1,16 @@
+{
+  "self": "https://jira.example.com/rest/api/2/user?username=user-1",
+  "key": "JIRAUSER10001",
+  "name": "user-1",
+  "emailAddress": "user@example.com",
+  "avatarUrls": {
+    "48x48": "https://jira.example.com/avatar/user-1.png?size=48x48",
+    "24x24": "https://jira.example.com/avatar/user-1.png?size=24x24",
+    "16x16": "https://jira.example.com/avatar/user-1.png?size=16x16",
+    "32x32": "https://jira.example.com/avatar/user-1.png?size=32x32"
+  },
+  "displayName": "Sample User 1",
+  "active": true,
+  "timeZone": "Etc/UTC",
+  "locale": "en_US"
+}

@@ -1,0 +1,146 @@
+{
+  "issues": [
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "56115",
+      "self": "https://example.atlassian.net/rest/api/3/issue/56115",
+      "key": "DEMO-1",
+      "fields": {
+        "summary": "Sample summary with \"quotes\" & an ampersand",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/1",
+          "id": "1",
+          "description": "A problem which impairs or prevents the functions of the product.",
+          "iconUrl": "https://example.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/15303?size=medium",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 15303,
+          "hierarchyLevel": 0
+        },
+        "created": "2009-01-12T16:27:08.776-0600",
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=user-1",
+          "accountId": "000000:00000000-0000-4000-8000-000000000001",
+          "accountType": "atlassian",
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/avatar/user-1.png?size=48x48",
+            "24x24": "https://example.atlassian.net/avatar/user-1.png?size=24x24",
+            "16x16": "https://example.atlassian.net/avatar/user-1.png?size=16x16",
+            "32x32": "https://example.atlassian.net/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": false,
+          "timeZone": "Etc/UTC"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=user-2",
+          "accountId": "000000:00000000-0000-4000-8000-000000000002",
+          "accountType": "atlassian",
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/avatar/user-2.png?size=48x48",
+            "24x24": "https://example.atlassian.net/avatar/user-2.png?size=24x24",
+            "16x16": "https://example.atlassian.net/avatar/user-2.png?size=16x16",
+            "32x32": "https://example.atlassian.net/avatar/user-2.png?size=32x32"
+          },
+          "displayName": "Sample User 2",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/2",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/critical_new.svg",
+          "name": "Critical",
+          "id": "2"
+        },
+        "updated": "2025-02-24T03:19:38.303-0600",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/10023",
+          "description": "Ticket is completed.",
+          "iconUrl": "https://example.atlassian.net/images/icons/subtask.gif",
+          "name": "Done",
+          "id": "10023",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        },
+        "labels": []
+      }
+    },
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "55931",
+      "self": "https://example.atlassian.net/rest/api/3/issue/55931",
+      "key": "DEMO-2",
+      "fields": {
+        "summary": "Sample <b>markup</b> in a summary – café ünïcode 測試",
+        "issuetype": {
+          "self": "https://example.atlassian.net/rest/api/3/issuetype/1",
+          "id": "1",
+          "description": "A problem which impairs or prevents the functions of the product.",
+          "iconUrl": "https://example.atlassian.net/rest/api/2/universal_avatar/view/type/issuetype/avatar/15303?size=medium",
+          "name": "Bug",
+          "subtask": false,
+          "avatarId": 15303,
+          "hierarchyLevel": 0
+        },
+        "created": "2009-01-12T16:29:28.730-0600",
+        "reporter": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=user-1",
+          "accountId": "000000:00000000-0000-4000-8000-000000000001",
+          "accountType": "atlassian",
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/avatar/user-1.png?size=48x48",
+            "24x24": "https://example.atlassian.net/avatar/user-1.png?size=24x24",
+            "16x16": "https://example.atlassian.net/avatar/user-1.png?size=16x16",
+            "32x32": "https://example.atlassian.net/avatar/user-1.png?size=32x32"
+          },
+          "displayName": "Sample User 1",
+          "active": false,
+          "timeZone": "Etc/UTC"
+        },
+        "assignee": {
+          "self": "https://example.atlassian.net/rest/api/3/user?accountId=user-2",
+          "accountId": "000000:00000000-0000-4000-8000-000000000002",
+          "accountType": "atlassian",
+          "avatarUrls": {
+            "48x48": "https://example.atlassian.net/avatar/user-2.png?size=48x48",
+            "24x24": "https://example.atlassian.net/avatar/user-2.png?size=24x24",
+            "16x16": "https://example.atlassian.net/avatar/user-2.png?size=16x16",
+            "32x32": "https://example.atlassian.net/avatar/user-2.png?size=32x32"
+          },
+          "displayName": "Sample User 2",
+          "active": true,
+          "timeZone": "Etc/UTC"
+        },
+        "priority": {
+          "self": "https://example.atlassian.net/rest/api/3/priority/1",
+          "iconUrl": "https://example.atlassian.net/images/icons/priorities/blocker_new.svg",
+          "name": "Blocker",
+          "id": "1"
+        },
+        "updated": "2025-02-24T03:19:45.428-0600",
+        "status": {
+          "self": "https://example.atlassian.net/rest/api/3/status/10023",
+          "description": "Ticket is completed.",
+          "iconUrl": "https://example.atlassian.net/images/icons/subtask.gif",
+          "name": "Done",
+          "id": "10023",
+          "statusCategory": {
+            "self": "https://example.atlassian.net/rest/api/3/statuscategory/3",
+            "id": 3,
+            "key": "done",
+            "colorName": "green",
+            "name": "Done"
+          }
+        },
+        "labels": []
+      }
+    }
+  ],
+  "nextPageToken": "sample-page-token-124",
+  "isLast": false
+}

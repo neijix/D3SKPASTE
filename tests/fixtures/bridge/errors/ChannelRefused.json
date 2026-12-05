@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "ChannelRefused",
+    "message": "The app refused the request.",
+    "action": "Run the browser and the app under the same user account."
+  }
+}

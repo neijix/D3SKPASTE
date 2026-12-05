@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "InvalidJql",
+    "message": "Jira rejected the JQL query.",
+    "action": "Fix the query and try again."
+  }
+}

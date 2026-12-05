@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "BadResponse",
+    "message": "The Jira server sent an answer this app cannot read.",
+    "action": "Check that the server kind (Cloud or Server) is right in settings."
+  }
+}

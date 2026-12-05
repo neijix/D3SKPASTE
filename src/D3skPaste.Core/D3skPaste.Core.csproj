@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../D3skPaste.Contracts/D3skPaste.Contracts.csproj" />
+  </ItemGroup>
+</Project>

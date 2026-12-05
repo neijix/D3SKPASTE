@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "NoIssueMatches",
+    "message": "No issue matches.",
+    "action": "Change the query or the filter and try again."
+  }
+}

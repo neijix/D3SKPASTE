@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "UnknownServer",
+    "message": "No configured Jira server matches this address.",
+    "action": "Add the server in settings, then try again."
+  }
+}

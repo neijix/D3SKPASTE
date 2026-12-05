@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>D3skPasteHost</AssemblyName>
+    <RootNamespace>D3skPaste.NativeHost</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../D3skPaste.Platform/D3skPaste.Platform.csproj" />
+    <ProjectReference Include="../D3skPaste.Core/D3skPaste.Core.csproj" />
+  </ItemGroup>
+</Project>

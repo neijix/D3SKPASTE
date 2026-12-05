@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "ok": false,
+  "error": {
+    "code": "UnsupportedVersion",
+    "message": "The extension and the app do not speak the same version.",
+    "action": "Update the app and the extension to the same version."
+  }
+}
