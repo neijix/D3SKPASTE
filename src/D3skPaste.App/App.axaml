@@ -11,7 +11,7 @@
   <TrayIcon.Icons>
     <TrayIcons>
       <TrayIcon ToolTipText="D3SKPASTE">
-        <NativeMenu.Menu>
+        <TrayIcon.Menu>
           <NativeMenu>
             <NativeMenuItem Header="{Binding ErrorMessage}" IsVisible="{Binding HasError}" IsEnabled="False" />
             <NativeMenuItem Header="Preview" Command="{Binding PreviewCommand}" />
@@ -24,7 +24,7 @@
             <NativeMenuItemSeparator />
             <NativeMenuItem Header="Quit" Command="{Binding QuitCommand}" />
           </NativeMenu>
-        </NativeMenu.Menu>
+        </TrayIcon.Menu>
       </TrayIcon>
     </TrayIcons>
   </TrayIcon.Icons>
