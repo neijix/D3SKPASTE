@@ -114,6 +114,25 @@ public class JiraTransportTests
         Assert.DoesNotContain("evil.test", error.Message);
     }
 
+    [Theory]
+    [InlineData("https://login.microsoftonline.com/tenant/oauth2/authorize?state=x", true)]
+    [InlineData("https://acme.okta.com/login", true)]
+    [InlineData("https://login.microsoftonline.com.evil.test/", false)]
+    [InlineData("/jira/login.jsp", false)]
+    public async Task A_redirect_to_a_sign_in_page_says_so_without_echoing_the_target(string location, bool signIn)
+    {
+        var (t, http) = Make(Dc);
+        http.Handler = _ => new HttpResponse(302, new Dictionary<string, string> { ["Location"] = location }, []);
+
+        var error = await Fail(t, Dc);
+
+        Assert.Equal(ErrorCode.BadResponse, error.Code);
+        Assert.Equal(signIn, error.Message.Contains("sign-in page", StringComparison.Ordinal));
+        Assert.Equal(signIn, error.Action.Contains("VPN", StringComparison.Ordinal));
+        Assert.DoesNotContain("microsoftonline", error.Message + error.Action, StringComparison.Ordinal);
+        Assert.DoesNotContain("okta", error.Message + error.Action, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task Bad_request_carries_jiras_own_message()
     {

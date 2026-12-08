@@ -76,7 +76,20 @@ function AutostartSection({ info, onInfo }: { info: AppInfo; onInfo: (info: AppI
   );
 }
 
-function BrowserSteps({ install }: { install: ExtensionInstall }) {
+/** Where the extension comes from: its store page, or the folder to load unpacked. */
+function ExtensionSource({ install }: { install: ExtensionInstall }) {
+  const store = install.storeUrl ?? null;
+  if (store !== null) {
+    return (
+      <p>
+        The extension <strong>{install.extensionName}</strong> comes from its{' '}
+        <a href={store} target="_blank" rel="noreferrer">
+          Chrome Web Store page
+        </a>
+        . On Windows, the setup has already offered it to each browser.
+      </p>
+    );
+  }
   return (
     <>
       <p>
@@ -85,12 +98,23 @@ function BrowserSteps({ install }: { install: ExtensionInstall }) {
       <p>
         <code className="general-path">{install.folder}</code>
       </p>
+    </>
+  );
+}
+
+function BrowserSteps({ install }: { install: ExtensionInstall }) {
+  const store = install.storeUrl ?? null;
+  return (
+    <>
+      <ExtensionSource install={install} />
       {install.browsers.map((browser) => (
         <section key={browser.browser} aria-labelledby={`browser-${browser.browser}`}>
           <h4 id={`browser-${browser.browser}`}>{browser.browser}</h4>
-          <p>
-            Open <code>{browser.extensionsPage}</code> in the address bar, then:
-          </p>
+          {store === null ? (
+            <p>
+              Open <code>{browser.extensionsPage}</code> in the address bar, then:
+            </p>
+          ) : null}
           <ol>
             {browser.steps.map((step) => (
               <li key={step}>{step}</li>

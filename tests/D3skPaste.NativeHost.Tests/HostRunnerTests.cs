@@ -1,6 +1,7 @@
 using System.Text;
 using D3skPaste.Contracts;
 using D3skPaste.Core;
+using D3skPaste.Platform.HostRegistration;
 using D3skPaste.Platform.Ipc;
 using static D3skPaste.NativeHost.Tests.HostHarness;
 
@@ -63,6 +64,24 @@ public class HostRunnerTests
         }
 
         Assert.False(reached);
+    }
+
+    [Fact]
+    public async Task The_installed_host_still_answers_the_extension_id_of_older_builds()
+    {
+        var channel = UniqueChannel();
+        await using var server = LocalChannelServer.Start(channel, (_, _) => Task.FromResult(Encoding.UTF8.GetBytes("""{"version":1,"ok":true}""")));
+        var request = Frame("""{"version":1,"action":"status"}""");
+        var settings = Settings(channel, new FakeLauncher(), identity: Identity.Installed);
+
+        foreach (var id in Identity.Installed.ExtensionIds)
+        {
+            var result = await RunAsync(["chrome-extension://" + id + "/"], request, settings);
+            Assert.Equal(0, result.ExitCode);
+        }
+
+        var dev = await RunAsync([HostManifest.AllowedOrigin(Identity.Dev)], request, settings);
+        Assert.Equal(2, dev.ExitCode);
     }
 
     [Fact]

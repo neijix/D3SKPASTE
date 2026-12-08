@@ -103,10 +103,38 @@ public sealed partial class JiraTransport(IHttp http, ISecretStore secrets)
             400 => new AppException(ErrorCode.InvalidJql, JiraMessage(response.Body, token, authorization)),
             401 or 403 => new AppException(ErrorCode.TokenRefused),
             404 => new AppException(ErrorCode.NotFound),
-            >= 300 and < 400 => new AppException(ErrorCode.BadResponse, "the server redirected the request, which is not followed"),
+            >= 300 and < 400 => Redirected(response),
             _ => new AppException(ErrorCode.BadResponse, "the server answered " + status),
         };
     }
+
+    // A sign-in gateway (Entra application proxy, Okta, ...) answers a token-only request with a redirect to its login
+    // page. The target is matched against known sign-in hosts, never echoed: the message holds only fixed words.
+    private static AppException Redirected(HttpResponse response)
+    {
+        var location = response.Headers.TryGetValue("Location", out var value) ? value : null;
+        if (Uri.TryCreate(location, UriKind.Absolute, out var target) && IsSignInHost(target.Host))
+        {
+            var error = AppErrors.Of(ErrorCode.BadResponse, "the server sent the request to a company sign-in page (single sign-on)") with
+            {
+                Action = "This server is behind a sign-in gateway that a token cannot pass. Connect to the company network or VPN, "
+                    + "or use the address that reaches Jira directly, then test again.",
+            };
+            return new AppException(error);
+        }
+
+        return new AppException(ErrorCode.BadResponse, "the server redirected the request, which is not followed");
+    }
+
+    private static bool IsSignInHost(string host) =>
+        SignInHosts.Any(h => host.Equals(h, StringComparison.OrdinalIgnoreCase)
+            || host.EndsWith("." + h, StringComparison.OrdinalIgnoreCase));
+
+    private static readonly string[] SignInHosts =
+    [
+        "login.microsoftonline.com", "login.microsoft.com", "login.windows.net", "okta.com", "oktapreview.com",
+        "auth0.com", "onelogin.com", "pingone.com", "duosecurity.com", "accounts.google.com",
+    ];
 
     private static JsonDocument Parse(byte[] body)
     {

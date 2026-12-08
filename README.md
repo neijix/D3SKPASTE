@@ -27,15 +27,14 @@ A portable `.zip` is also on the Releases page. Uninstalling keeps your settings
 
 ## Install the extension
 
-The extension is not in a store. You load it from a folder, in developer mode.
+The extension comes from the [Chrome Web Store](https://chromewebstore.google.com/detail/bpcfachjcohagmdpfegklmcllhodmjfi). The store lists it only for people who have that link.
 
-1. Open D3skPaste from the tray icon, then **Settings > General**. The page shows the extension folder and the steps for your browser.
-2. In the browser, open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
-3. Turn on **Developer mode**, choose **Load unpacked**, and select that folder.
+- **Windows.** The setup offers the extension to Chrome, Edge and Brave. Restart the browser and choose **Enable extension** when it says that D3SKPASTE was added. If no message appears, open the store page and choose **Add to Chrome** (Edge: **Allow extensions from other stores**, then **Get**).
+- **macOS.** Open the store page and choose **Add to Chrome**.
 
-The folder is `extension` in the install folder on Windows. On macOS the app copies it to `~/Library/Application Support/D3SKPASTE/extension`, because a browser cannot open folders inside an app bundle.
+Then open the extension's options and choose **Grant access** for your Jira server. **Settings > General** in the app repeats these steps.
 
-The extension id of the installed build is `flhihkibakofafoafkncfdnicjpgphjp`. The app registers its native host for Chrome, Edge and Brave on its own.
+The extension id is `bpcfachjcohagmdpfegklmcllhodmjfi`. Up to 0.1.2 the extension was loaded unpacked with the id `flhihkibakofafoafkncfdnicjpgphjp`: that copy keeps working, but remove it from the browser's extensions page once the store one is on. The app registers its native host for Chrome, Edge and Brave on its own.
 
 ## Connect to Jira
 
@@ -72,5 +71,7 @@ You need the .NET SDK 10 and Node.js (with npm).
 ```
 
 A source run is the `dev` identity: port 4871, settings in `config.local/`, its own extension (`dist/extension/dev`) and native host. It can run beside an installed copy (port 4870). On Windows, `packaging/native-host/register-dev.ps1 -HostExe <path to D3skPaste.NativeHost.exe>` registers the dev host (`register-dev.sh` on macOS), so the dev extension can reach the dev app.
+
+`npm run build:store` in `extension/` makes the Chrome Web Store package, `dist/extension/D3SKPASTE-<version>-chrome-web-store.zip`: the installed build without its `key`, since the store keeps its own.
 
 `.env.example` lists the optional settings of the build scripts.

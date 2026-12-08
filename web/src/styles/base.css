@@ -28,6 +28,12 @@ h1 {
   font-size: var(--text-xl);
 }
 
+.logo {
+  display: block;
+  height: 1.75rem;
+  width: auto;
+}
+
 h2 {
   font-size: var(--text-lg);
   margin: 0 0 var(--space-2);

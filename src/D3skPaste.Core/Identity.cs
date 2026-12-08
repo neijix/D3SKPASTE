@@ -10,18 +10,26 @@ namespace D3skPaste.Core;
 /// </summary>
 public sealed class Identity
 {
-    // Throwaway public keys (the private halves were discarded); tests/fixtures/identity holds them too.
+    // The installed key is the Chrome Web Store item's (the store keeps the private half); the dev key is a
+    // throwaway (its private half was discarded). tests/fixtures/identity holds them too.
     private const string InstalledKey =
-        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyScQz9CLjPB5dZ+VlSYMY3RSmCzs0EjifPltKTBKD4nAZ5j6fjeAlR5u02ZPmdGjnPR4PngNggoQpvvNUbuBQZnUWQBNZHS9KE7k45atb9e9Ta2UcoxxgipEjz1nLMJeIrluMIDg4gbpHisCnLpa2mSHZF1oak9FL+VIV+T8VGJhV+o/kYdDza6vlVFG2ajIyZFlgmCbmlMaNYH4n4Ksic7eHx0c9jt3rZe5YT7HzjajFBngIyUx5hr8sqlEQ4OAOGBH+9EiiW4IzTc6Xr1MRKa06eJB6Oxj+Cks4XToZIIO3mF8vDpQeTpePH+dsR7eLSBbjwgMIaM9GBpXnxr1cwIDAQAB";
+        "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyxnjqbTJCRC6psMRdZg/XO7vaIKOsMQtHVhiIv9PnjFYq22QtBLu1Pwf2GL/q4popH0F/7TbbQ5AXh89IP+fTLmxTKOmFF3Pad/Im9C2JN8kQg8hL5lKEIKAAZV0p/iEDxZHEjt1OsdvXoHUZLu0t3+8r9GwFnODE+d2/CFlvKrKPt25x/vOyVhKOZYZK6C+wVWbRMNOIFTyqbp+NVPbwFzMToYfsv41mcRBcI2Kerv5GkIgFPGqbS1DSiFJED6ucXuvJxFRLjKqNg0lY8IfYZSiCjSGPWFm4ZIFZEcSvZlTmLczAedynhgOzwaQMikgPofL0jCsFgLRpS/k2QaerwIDAQAB";
+
+    /// <summary>The installed extension id up to 0.1.2, loaded unpacked with a throwaway key: still allowed to call the host.</summary>
+    private const string LegacyInstalledId = "flhihkibakofafoafkncfdnicjpgphjp";
+
+    private const string StoreDetailUrl = "https://chromewebstore.google.com/detail/";
 
     private const string DevKey =
         "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr6PyfOqeyp97QbY/GScSWSRLbvlOSwk/9EfEklD+gllWJ6ZmNNBvNzoKZTiwozPRSXAmrWM+FnjnTUJkGrhu9WFHzhMXZlOWeRYKoExvlCJhO8If4bYHqTJaQmLhC7pzqDhKV0u4niXSSfEjCMpRcJw0uWJ1HKSoeOLbdmdErfXh0AmqJi1dHs6RlIhfBydoWne9P6iInwCGlEF3AnE8s6IW67yrJ9nlr6NZjr57xwTP9Ig/bkqqDW3w+xXzuFZRJZcqSKZy/yrUpZ4iec9S2Qw/epvDqYmx2OHxMEazLflGtRcETB2EqOxIkzCfWdc4G2pnAZBVmk7ocOUQq8NX2QIDAQAB";
 
     public static readonly Identity Installed = new(
-        "installed", "d3skpaste", 4870, "io.d3skpaste.host", "D3SKPASTE", "d3skpaste_session", "D3SKPASTE", InstalledKey, true);
+        "installed", "d3skpaste", 4870, "io.d3skpaste.host", "D3SKPASTE", "d3skpaste_session", "D3SKPASTE", InstalledKey, true,
+        [LegacyInstalledId], fromStore: true);
 
     public static readonly Identity Dev = new(
-        "dev", "d3skpaste-dev", 4871, "io.d3skpaste.host.dev", "D3SKPASTE dev", "d3skpaste_dev_session", "D3SKPASTE-dev", DevKey, false);
+        "dev", "d3skpaste-dev", 4871, "io.d3skpaste.host.dev", "D3SKPASTE dev", "d3skpaste_dev_session", "D3SKPASTE-dev", DevKey, false,
+        [], fromStore: false);
 
     private readonly string _instancePrefix;
 
@@ -34,7 +42,9 @@ public sealed class Identity
         string sessionCookieName,
         string keychainPrefix,
         string extensionPublicKey,
-        bool installed)
+        bool installed,
+        IReadOnlyList<string> legacyExtensionIds,
+        bool fromStore)
     {
         Name = name;
         _instancePrefix = instancePrefix;
@@ -45,6 +55,8 @@ public sealed class Identity
         KeychainPrefix = keychainPrefix;
         ExtensionPublicKey = extensionPublicKey;
         ExtensionId = DeriveExtensionId(extensionPublicKey);
+        ExtensionIds = [ExtensionId, .. legacyExtensionIds];
+        ExtensionStoreUrl = fromStore ? StoreDetailUrl + ExtensionId : null;
         IsInstalled = installed;
     }
 
@@ -67,8 +79,14 @@ public sealed class Identity
     /// <summary>Base64 DER public key put in the extension manifest as <c>key</c>.</summary>
     public string ExtensionPublicKey { get; }
 
-    /// <summary>The extension id derived from <see cref="ExtensionPublicKey"/>; the host's only allowed origin.</summary>
+    /// <summary>The extension id derived from <see cref="ExtensionPublicKey"/>.</summary>
     public string ExtensionId { get; }
+
+    /// <summary>Every id the host accepts as caller: <see cref="ExtensionId"/> first, then the ids of older builds.</summary>
+    public IReadOnlyList<string> ExtensionIds { get; }
+
+    /// <summary>The Chrome Web Store page of the extension; null when it is loaded unpacked (dev).</summary>
+    public string? ExtensionStoreUrl { get; }
 
     public string ExtensionName { get; }
 

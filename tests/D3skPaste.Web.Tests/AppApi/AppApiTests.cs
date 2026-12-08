@@ -109,17 +109,33 @@ public class AppApiTests
     }
 
     [Fact]
-    public async Task The_extension_install_names_the_folder_and_gives_steps_for_three_browsers()
+    public async Task The_installed_extension_install_points_to_the_store_for_three_browsers()
     {
         using var rig = await AppApiRig.StartAsync(new FakeAutostart(), new FakeUpdater(Update(UpdateStatus.Idle)), InstalledFacts);
 
         var install = await rig.ReadAsync<ExtensionInstall>(await rig.SendAsync(HttpMethod.Get, "/api/app/extension"));
 
-        Assert.Equal("C:/Example/apps/d3skpaste/extension", install.Folder);
         Assert.Equal(Identity.Installed.ExtensionName, install.ExtensionName);
         Assert.Equal(Identity.Installed.ExtensionId, install.ExtensionId);
+        Assert.Equal("https://chromewebstore.google.com/detail/" + Identity.Installed.ExtensionId, install.StoreUrl);
         Assert.Equal(["Chrome", "Edge", "Brave"], install.Browsers.Select(b => b.Browser));
         Assert.Equal(["chrome://extensions", "edge://extensions", "brave://extensions"], install.Browsers.Select(b => b.ExtensionsPage));
+        Assert.All(install.Browsers, b => Assert.DoesNotContain(b.Steps, s => s.Contains("Load unpacked", StringComparison.Ordinal)));
+        Assert.All(install.Browsers, b => Assert.Contains(b.Steps, s => s.Contains("Chrome Web Store", StringComparison.Ordinal)));
+        Assert.All(install.Browsers, b => Assert.Contains(b.Steps, s => s.Contains("Grant access", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public async Task The_dev_extension_install_names_the_folder_to_load_unpacked()
+    {
+        using var rig = await AppApiRig.StartAsync(new FakeAutostart(), new FakeUpdater(Update(UpdateStatus.Idle)), DevFacts);
+
+        var install = await rig.ReadAsync<ExtensionInstall>(await rig.SendAsync(HttpMethod.Get, "/api/app/extension"));
+
+        Assert.Equal("C:/Example/src/extension", install.Folder);
+        Assert.Equal(Identity.Dev.ExtensionId, install.ExtensionId);
+        Assert.Null(install.StoreUrl);
+        Assert.Equal(["Chrome", "Edge", "Brave"], install.Browsers.Select(b => b.Browser));
         Assert.All(install.Browsers, b => Assert.Contains(b.Steps, s => s.Contains("Load unpacked", StringComparison.Ordinal)));
     }
 

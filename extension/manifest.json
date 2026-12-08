@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "version": "0.1.1",
+  "version": "0.1.3",
   "description": "Copies Jira tables and issue links into Outlook and Teams through the D3SKPASTE app.",
   "minimum_chrome_version": "120",
   "background": { "service_worker": "background.js", "type": "module" },
@@ -11,6 +11,6 @@
     "128": "icons/icon-128.png"
   },
   "options_page": "options.html",
-  "permissions": ["contextMenus", "nativeMessaging", "scripting", "storage"],
+  "permissions": ["contextMenus", "nativeMessaging", "scripting"],
   "optional_host_permissions": ["https://*/*", "http://*/*"]
 }

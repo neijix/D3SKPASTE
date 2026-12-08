@@ -193,6 +193,8 @@ public class StartupTests
         Assert.DoesNotContain("/elsewhere-was-requested", server.Requested);
         Assert.Equal(ErrorCode.ResponseTooLarge, big.Error.Code);
         Assert.Equal(ErrorCode.ServerUnreachable, down.Error.Code);
+        Assert.Contains("refused", down.Error.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("127.0.0.1", down.Error.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("secret-marker", down.ToString(), StringComparison.Ordinal);
         Assert.Equal("Bearer secret-marker", server.LastAuthorization);
     }

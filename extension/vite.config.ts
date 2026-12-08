@@ -1,10 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, type InlineConfig, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { zipFolder } from './zip.ts';
 
-export type Variant = 'installed' | 'dev';
+/**
+ * installed and dev are unpacked builds whose `key` fixes their id. store is the Chrome Web Store
+ * upload: the installed build without `key` (the store keeps its own), zipped beside its folder.
+ */
+export type Variant = 'installed' | 'dev' | 'store';
+export const variants: readonly Variant[] = ['installed', 'dev', 'store'];
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -26,7 +32,7 @@ function readJson(path: string): Record<string, unknown> {
   return JSON.parse(readFileSync(resolve(root, path), 'utf8')) as Record<string, unknown>;
 }
 
-/** The shared manifest plus the variant's name and public key (the fixed extension id comes from the key). */
+/** The shared manifest plus the variant's name and public key (the fixed extension id comes from the key; store has none). */
 export function buildManifest(variant: Variant): Record<string, unknown> {
   return { ...readJson('manifest.json'), ...readJson(`public/manifest/${variant}.json`) };
 }
@@ -53,8 +59,18 @@ function extensionPlugin(variant: Variant, outDir: string): Plugin {
           lib: { entry: resolve(root, contentEntry), name: 'd3skPasteContent', formats: ['iife'], fileName: () => 'capture/content.js' },
         },
       });
+      if (variant === 'store') {
+        const zip = storeZipPath(outDir);
+        rmSync(zip, { force: true });
+        zipFolder(outDir, zip);
+      }
     },
   };
+}
+
+/** The Chrome Web Store package of a store build: `D3SKPASTE-<version>-chrome-web-store.zip` beside its folder. */
+export function storeZipPath(outDir: string): string {
+  return resolve(outDir, '..', `D3SKPASTE-${String(buildManifest('store')['version'])}-chrome-web-store.zip`);
 }
 
 export function extensionConfig(variant: Variant, outDir: string): InlineConfig {
@@ -76,14 +92,15 @@ export async function buildExtension(variant: Variant, outDir: string): Promise<
 
 function variantFromEnv(): Variant {
   const v = process.env['D3SKPASTE_EXT_VARIANT'] ?? 'dev';
-  if (v !== 'dev' && v !== 'installed') throw new Error(`D3SKPASTE_EXT_VARIANT must be dev or installed, got "${v}"`);
-  return v;
+  if (!(variants as readonly string[]).includes(v)) throw new Error(`D3SKPASTE_EXT_VARIANT must be ${variants.join(', ')}, got "${v}"`);
+  return v as Variant;
 }
 
 // `vite build` makes the dev variant into dist/extension/dev; D3SKPASTE_EXT_VARIANT=installed makes the
-// installed one into dist/extension/installed; D3SKPASTE_EXT_OUT_DIR overrides the folder (test builds).
-export default defineConfig(() => {
-  const variant = variantFromEnv();
+// installed one into dist/extension/installed; `vite build --mode store` (npm run build:store) the store
+// one into dist/extension/store plus its zip; D3SKPASTE_EXT_OUT_DIR overrides the folder (test builds).
+export default defineConfig(({ mode }) => {
+  const variant = mode === 'store' ? 'store' : variantFromEnv();
   const outDir = process.env['D3SKPASTE_EXT_OUT_DIR'] ?? resolve(root, '../dist/extension', variant);
   return { ...extensionConfig(variant, outDir), test: { environment: 'jsdom', globals: true } };
 });

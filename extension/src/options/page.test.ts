@@ -49,6 +49,7 @@ describe('options page', () => {
   it('writes origin text as text, never as markup', async () => {
     const root = document.createElement('div');
     await renderOptions(root, deps(['https://a.example.com']));
-    expect(root.querySelector('img')).toBeNull();
+    // The only picture is the heading's icon: no origin text turned into markup.
+    expect([...root.querySelectorAll('img')].map((i) => i.getAttribute('src'))).toEqual(['icons/icon-48.png']);
   });
 });

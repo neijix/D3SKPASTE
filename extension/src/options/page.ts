@@ -21,7 +21,17 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLE
 
 /** Draws the page into `root`. One origin is asked per click; a grant is rechecked in code. */
 export async function renderOptions(root: HTMLElement, deps: OptionsDeps): Promise<void> {
-  root.replaceChildren(el('h1', 'D3SKPASTE: Jira access'));
+  // The extension's own icon, beside the title; alt is empty because the heading already names the app.
+  const icon = el('img');
+  icon.src = 'icons/icon-48.png';
+  icon.alt = '';
+  icon.width = 32;
+  icon.height = 32;
+  icon.style.verticalAlign = 'middle';
+  icon.style.marginRight = '0.5rem';
+  const heading = el('h1');
+  heading.append(icon, 'D3SKPASTE: Jira access');
+  root.replaceChildren(heading);
   const note = el('p');
   note.setAttribute('role', 'status');
   const list = el('ul');

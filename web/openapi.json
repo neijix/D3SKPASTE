@@ -1612,6 +1612,7 @@
           "folder",
           "extensionName",
           "extensionId",
+          "storeUrl",
           "browsers"
         ],
         "type": "object",
@@ -1624,6 +1625,12 @@
           },
           "extensionId": {
             "type": "string"
+          },
+          "storeUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "browsers": {
             "type": "array",

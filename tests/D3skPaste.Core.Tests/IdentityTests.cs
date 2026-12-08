@@ -66,6 +66,17 @@ public class IdentityTests
         Assert.Equal(fixture.GetProperty("id").GetString(), identity.ExtensionId);
         Assert.Equal(fixture.GetProperty("name").GetString(), identity.ExtensionName);
         Assert.Equal(identity.ExtensionId, Identity.DeriveExtensionId(identity.ExtensionPublicKey));
+        string[] legacy = fixture.TryGetProperty("legacyIds", out var ids) ? [.. ids.EnumerateArray().Select(e => e.GetString()!)] : [];
+        Assert.Equal([identity.ExtensionId, .. legacy], identity.ExtensionIds);
+    }
+
+    [Fact]
+    public void Only_the_installed_extension_comes_from_the_chrome_web_store()
+    {
+        Assert.Equal("https://chromewebstore.google.com/detail/" + Identity.Installed.ExtensionId, Identity.Installed.ExtensionStoreUrl);
+        Assert.Null(Identity.Dev.ExtensionStoreUrl);
+        Assert.Empty(Identity.Dev.ExtensionIds.Skip(1));
+        Assert.DoesNotContain(Identity.Dev.ExtensionId, Identity.Installed.ExtensionIds);
     }
 
     [Theory]

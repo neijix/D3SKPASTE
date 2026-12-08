@@ -24,6 +24,7 @@
   --color-danger: #b3261e;
   --color-danger-bg: #fdecea;
   --color-focus: #0052cc;
+  --color-brand: #6d3fe0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,5 +39,6 @@
     --color-danger: #ffb4ab;
     --color-danger-bg: #3b1a18;
     --color-focus: #7ab0ff;
+    --color-brand: #9b6bff;
   }
 }

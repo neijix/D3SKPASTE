@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router';
+import { Logo } from './components/Logo';
 import { FormatsPage } from './formats';
 import { GeneralPage } from './general';
 import { PreviewPage } from './preview';
@@ -10,7 +11,9 @@ export function AppRoutes() {
   return (
     <>
       <header>
-        <h1>D3skPaste</h1>
+        <h1>
+          <Logo />
+        </h1>
       </header>
       <SessionGate>
         <nav aria-label="Pages">

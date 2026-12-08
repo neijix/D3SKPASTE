@@ -355,6 +355,7 @@ export interface components {
             folder: string;
             extensionName: string;
             extensionId: string;
+            storeUrl: null | string;
             browsers: components["schemas"]["BrowserSteps"][];
         };
         FieldDefinition: {

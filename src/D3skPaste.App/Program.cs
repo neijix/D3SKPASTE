@@ -339,7 +339,8 @@ public static class StartupTasks
 
     private static void CopyExtensionOnMac(IServiceProvider services)
     {
-        if (!OperatingSystem.IsMacOS())
+        // The store extension needs no folder; a copy an older version left is not touched.
+        if (!OperatingSystem.IsMacOS() || Identity.Current.ExtensionStoreUrl is not null)
         {
             return;
         }

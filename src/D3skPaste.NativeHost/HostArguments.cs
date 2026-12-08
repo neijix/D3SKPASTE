@@ -2,7 +2,7 @@ namespace D3skPaste.NativeHost;
 
 /// <summary>
 /// What a browser passes: the caller's origin and, on Windows, <c>--parent-window=&lt;handle&gt;</c>.
-/// The origin must equal the identity's own extension origin, character for character.
+/// The origin must equal one of the identity's extension origins, character for character.
 /// </summary>
 internal static class HostArguments
 {
@@ -10,7 +10,7 @@ internal static class HostArguments
 
     public static bool IsAllowed(string[] args, HostSettings settings)
     {
-        if (args.Length == 0 || !string.Equals(args[0], settings.AllowedOrigin, StringComparison.Ordinal))
+        if (args.Length == 0 || !settings.AllowedOrigins.Contains(args[0], StringComparer.Ordinal))
         {
             return false;
         }

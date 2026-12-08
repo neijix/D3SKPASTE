@@ -1,9 +1,10 @@
 {
-  "_note": "Throwaway public keys: the other halves of the pairs were discarded when they were made. The id is the first 16 bytes of SHA-256 over the DER key, each nibble mapped 0-f to a-p.",
+  "_note": "Public keys only. installed is the Chrome Web Store item's key (the store holds the other half of the pair); legacyIds are the ids of older installed builds, still allowed to call the host. dev is a throwaway pair whose other half was discarded. The id is the first 16 bytes of SHA-256 over the DER key, each nibble mapped 0-f to a-p.",
   "installed": {
     "name": "D3SKPASTE",
-    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyScQz9CLjPB5dZ+VlSYMY3RSmCzs0EjifPltKTBKD4nAZ5j6fjeAlR5u02ZPmdGjnPR4PngNggoQpvvNUbuBQZnUWQBNZHS9KE7k45atb9e9Ta2UcoxxgipEjz1nLMJeIrluMIDg4gbpHisCnLpa2mSHZF1oak9FL+VIV+T8VGJhV+o/kYdDza6vlVFG2ajIyZFlgmCbmlMaNYH4n4Ksic7eHx0c9jt3rZe5YT7HzjajFBngIyUx5hr8sqlEQ4OAOGBH+9EiiW4IzTc6Xr1MRKa06eJB6Oxj+Cks4XToZIIO3mF8vDpQeTpePH+dsR7eLSBbjwgMIaM9GBpXnxr1cwIDAQAB",
-    "id": "flhihkibakofafoafkncfdnicjpgphjp"
+    "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyxnjqbTJCRC6psMRdZg/XO7vaIKOsMQtHVhiIv9PnjFYq22QtBLu1Pwf2GL/q4popH0F/7TbbQ5AXh89IP+fTLmxTKOmFF3Pad/Im9C2JN8kQg8hL5lKEIKAAZV0p/iEDxZHEjt1OsdvXoHUZLu0t3+8r9GwFnODE+d2/CFlvKrKPt25x/vOyVhKOZYZK6C+wVWbRMNOIFTyqbp+NVPbwFzMToYfsv41mcRBcI2Kerv5GkIgFPGqbS1DSiFJED6ucXuvJxFRLjKqNg0lY8IfYZSiCjSGPWFm4ZIFZEcSvZlTmLczAedynhgOzwaQMikgPofL0jCsFgLRpS/k2QaerwIDAQAB",
+    "id": "bpcfachjcohagmdpfegklmcllhodmjfi",
+    "legacyIds": ["flhihkibakofafoafkncfdnicjpgphjp"]
   },
   "dev": {
     "name": "D3SKPASTE dev",

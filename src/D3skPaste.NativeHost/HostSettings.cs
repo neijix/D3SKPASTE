@@ -11,7 +11,7 @@ namespace D3skPaste.NativeHost;
 /// </summary>
 internal sealed record HostSettings(
     string ChannelName,
-    string AllowedOrigin,
+    IReadOnlyList<string> AllowedOrigins,
     bool AllowParentWindow,
     IAppLauncher Launcher,
     TimeSpan WaitForApp,
@@ -20,7 +20,7 @@ internal sealed record HostSettings(
 {
     public static HostSettings Production() => new(
         LocalChannelServer.DefaultName,
-        HostManifest.AllowedOrigin(Identity.Current),
+        HostManifest.AllowedOrigins(Identity.Current),
         OperatingSystem.IsWindows(),
         new BesideHostLauncher(AppContext.BaseDirectory),
         Constants.HostWaitForApp,

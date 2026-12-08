@@ -9,12 +9,27 @@ export interface Sender {
 
 type Respond = (message: unknown, sender: Sender, sendResponse: (answer: CaptureAnswer) => void) => boolean;
 
+const inTable = (el: Element): boolean => el.closest('table') !== null;
+
+/**
+ * The element a right-click is about. The innermost one can sit in a shadow root inside a cell (a lozenge, an
+ * avatar), where `closest('table')` stops at the root: the first element of the composed path that is in a table
+ * wins. An overlay above the table (a dashboard drag layer, a tooltip) can take the click: then the elements
+ * stacked under the same point are tried. Otherwise the innermost element, which reads as "no table".
+ */
+export function rightClickTarget(e: MouseEvent, doc: Document): Element | null {
+  const path = e.composedPath().filter((n): n is Element => n instanceof Element);
+  const hit = path.find(inTable);
+  if (hit) return hit;
+  const under = typeof doc.elementsFromPoint === 'function' ? doc.elementsFromPoint(e.clientX, e.clientY) : [];
+  return under.find(inTable) ?? path[0] ?? (e.target instanceof Element ? e.target : null);
+}
+
 /** Remembers the element of the last right-click in this document; the getter gives null once it left the page. */
 export function trackRightClick(doc: Document): () => Element | null {
   let last: Element | null = null;
   doc.addEventListener('contextmenu', (e) => {
-    const first = e.composedPath()[0];
-    last = first instanceof Element ? first : e.target instanceof Element ? e.target : null;
+    last = rightClickTarget(e, doc);
   }, true);
   return () => (last?.isConnected ? last : null);
 }

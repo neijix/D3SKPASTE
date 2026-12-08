@@ -31,13 +31,14 @@ public sealed class HostRegistrationTests : IDisposable
     private string HostExe(string folder) => Path.Combine(_dir, folder, "D3skPaste.NativeHost.exe");
 
     [Fact]
-    public void Manifest_allows_exactly_the_one_fixed_extension_id()
+    public void Manifest_allows_exactly_the_fixed_extension_ids()
     {
         foreach (var identity in new[] { Identity.Installed, Identity.Dev })
         {
             using var json = JsonDocument.Parse(HostManifest.Build(identity, "host.exe"));
             var origins = json.RootElement.GetProperty("allowed_origins").EnumerateArray().Select(e => e.GetString()!).ToArray();
-            Assert.Equal([$"chrome-extension://{identity.ExtensionId}/"], origins);
+            Assert.Equal(identity.ExtensionIds.Select(id => $"chrome-extension://{id}/"), origins);
+            Assert.Equal($"chrome-extension://{identity.ExtensionId}/", origins[0]);
             Assert.Equal(identity.HostName, json.RootElement.GetProperty("name").GetString());
             Assert.Equal("stdio", json.RootElement.GetProperty("type").GetString());
             Assert.DoesNotContain('*', HostManifest.Build(identity, "host.exe"));

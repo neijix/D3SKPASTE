@@ -24,6 +24,7 @@ const extension = {
   folder: 'C:\\Example\\Apps\\D3skPaste\\extension',
   extensionName: 'D3skPaste',
   extensionId: 'abc',
+  storeUrl: null,
   browsers: [
     { browser: 'Chrome', extensionsPage: 'chrome://extensions', steps: ['Turn on Developer mode', 'Click Load unpacked'] },
     { browser: 'Edge', extensionsPage: 'edge://extensions', steps: ['Turn on Developer mode', 'Click Load unpacked'] },
@@ -33,12 +34,12 @@ const extension = {
 
 type Server = { app: Record<string, unknown>; update: Update; calls: string[] };
 
-function serve(server: Server) {
+function serve(server: Server, install: object = extension) {
   net.fetch = vi.fn(async (request: Request) => {
     const path = new URL(request.url).pathname;
     server.calls.push(`${request.method} ${path}`);
     if (path === '/api/app') return json(200, server.app);
-    if (path === '/api/app/extension') return json(200, extension);
+    if (path === '/api/app/extension') return json(200, install);
     if (path === '/api/app/update' || path.startsWith('/api/app/update/')) return json(200, server.update);
     if (path === '/api/app/autostart') {
       const body = (await request.json()) as { enabled: boolean };
@@ -111,6 +112,19 @@ describe('general page: extension and update checks', () => {
     }
     expect(screen.getByText('chrome://extensions')).toBeTruthy();
     expect(screen.getAllByText('Click Load unpacked')).toHaveLength(3);
+  });
+
+  it('links the Chrome Web Store page instead of a folder when the extension comes from the store', async () => {
+    const store = 'https://chromewebstore.google.com/detail/abc';
+    const steps = ['Restart the browser', 'Open the Chrome Web Store page above'];
+    const fromStore = { ...extension, storeUrl: store, browsers: extension.browsers.map((b) => ({ ...b, steps })) };
+    serve(fresh(idle), fromStore);
+    render(<GeneralPage />);
+    const link = await screen.findByRole('link', { name: 'Chrome Web Store page' });
+    expect(link.getAttribute('href')).toBe(store);
+    expect(screen.queryByText(extension.folder)).toBeNull();
+    expect(screen.queryByText('chrome://extensions')).toBeNull();
+    expect(screen.getAllByText('Restart the browser')).toHaveLength(3);
   });
 
   it('says "not in this build" and offers no update button', async () => {

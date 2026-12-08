@@ -41,6 +41,34 @@ describe('frame capture', () => {
     expect(answer.error).toMatchObject({ code: 'NoTable' });
   });
 
+  it('finds the table from a click inside a shadow root in a cell', async () => {
+    const host = document.createElement('span');
+    document.getElementById('c')!.append(host);
+    const inner = host.attachShadow({ mode: 'open' }).appendChild(document.createElement('b'));
+    inner.textContent = 'WAITING';
+    const last = trackRightClick(document);
+    inner.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, composed: true }));
+    const answer = (await ask(createResponder('me', last, window), { type: 'capture-request', requestId: 'r5' })) as CaptureAnswer;
+    expect(answer.error).toBeNull();
+    expect(answer.table?.rows).toHaveLength(1);
+  });
+
+  it('looks under an overlay that took the click', async () => {
+    const overlay = document.getElementById('p')!;
+    const cell = document.getElementById('c')!;
+    const original = document.elementsFromPoint;
+    document.elementsFromPoint = () => [overlay, cell, document.body];
+    try {
+      const last = trackRightClick(document);
+      rightClick('p');
+      const answer = (await ask(createResponder('me', last, window), { type: 'capture-request', requestId: 'r6' })) as CaptureAnswer;
+      expect(answer.error).toBeNull();
+      expect(answer.table?.rows).toHaveLength(1);
+    } finally {
+      document.elementsFromPoint = original;
+    }
+  });
+
   it('never answers a sender that is not this extension', async () => {
     const last = trackRightClick(document);
     rightClick('c');

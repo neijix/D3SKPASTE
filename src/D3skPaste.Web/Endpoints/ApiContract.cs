@@ -60,8 +60,15 @@ public sealed record AppInfo(string Version, string Identity, bool CanApplyUpdat
 
 public sealed record AutostartRequest(bool Enabled);
 
-/// <summary>How to load the unpacked extension in one browser.</summary>
+/// <summary>How to add the extension to one browser.</summary>
 public sealed record BrowserSteps(string Browser, string ExtensionsPage, IReadOnlyList<string> Steps);
 
-/// <summary>The extension folder and the steps per browser.</summary>
-public sealed record ExtensionInstall(string Folder, string ExtensionName, string ExtensionId, IReadOnlyList<BrowserSteps> Browsers);
+/// <summary>
+/// The extension folder, its Chrome Web Store page (null when it is loaded unpacked) and the steps per browser.
+/// </summary>
+public sealed record ExtensionInstall(
+    string Folder,
+    string ExtensionName,
+    string ExtensionId,
+    string? StoreUrl,
+    IReadOnlyList<BrowserSteps> Browsers);

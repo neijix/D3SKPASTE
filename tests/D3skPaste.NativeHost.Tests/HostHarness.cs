@@ -50,9 +50,9 @@ internal static class HostHarness
     /// <summary>A name no real app uses.</summary>
     public static string UniqueChannel() => "d3skpaste-test-" + Guid.NewGuid().ToString("N");
 
-    public static HostSettings Settings(string channel, IAppLauncher launcher, TimeSpan? wait = null) => new(
+    public static HostSettings Settings(string channel, IAppLauncher launcher, TimeSpan? wait = null, Identity? identity = null) => new(
         channel,
-        Origin,
+        HostManifest.AllowedOrigins(identity ?? Identity.Current),
         OperatingSystem.IsWindows(),
         launcher,
         wait ?? TimeSpan.FromSeconds(5),

@@ -30,7 +30,7 @@ describe('page shell', () => {
 
   it('renders the app heading', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'D3skPaste' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'D3SKPASTE' })).toBeTruthy();
   });
 
   it('shows the signed-out page when the tab has no secret', async () => {

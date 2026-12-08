@@ -3,14 +3,39 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32, inflateRawSync } from 'node:zlib';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildExtension, buildManifest, type Variant } from '../vite.config';
+import { buildExtension, buildManifest, storeZipPath, variants as allVariants, type Variant } from '../vite.config';
 
-const variants: Variant[] = ['installed', 'dev'];
+type Keyed = Exclude<Variant, 'store'>;
+const variants: Keyed[] = ['installed', 'dev'];
 const keys = JSON.parse(readFileSync(join(__dirname, '../../tests/fixtures/identity/extension-keys.json'), 'utf8')) as Record<
-  Variant,
+  Keyed,
   { name: string; publicKey: string; id: string }
 >;
+
+/** The entries of a zip read through its central directory, each inflated and checked against its CRC. */
+function readZip(zip: Buffer): Map<string, Buffer> {
+  const end = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  const count = zip.readUInt16LE(end + 10);
+  let at = zip.readUInt32LE(end + 16);
+  const out = new Map<string, Buffer>();
+  for (let i = 0; i < count; i++) {
+    expect(zip.readUInt32LE(at)).toBe(0x02014b50);
+    const crc = zip.readUInt32LE(at + 16);
+    const packedSize = zip.readUInt32LE(at + 20);
+    const nameLength = zip.readUInt16LE(at + 28);
+    const local = zip.readUInt32LE(at + 42);
+    const name = zip.subarray(at + 46, at + 46 + nameLength).toString('utf8');
+    expect(zip.readUInt32LE(local)).toBe(0x04034b50);
+    const dataAt = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+    const data = inflateRawSync(zip.subarray(dataAt, dataAt + packedSize));
+    expect(crc32(data), name).toBe(crc);
+    out.set(name, data);
+    at += 46 + nameLength + zip.readUInt16LE(at + 30) + zip.readUInt16LE(at + 32);
+  }
+  return out;
+}
 
 // Same derivation as the C# Identity: first 16 bytes of SHA-256 over the DER key, nibbles 0-f mapped to a-p.
 function extensionId(publicKey: string): string {
@@ -29,7 +54,7 @@ describe('extension manifest', () => {
   it.each(variants)('%s: MV3 with exactly the permissions the design needs and no required host access', (v) => {
     const m = buildManifest(v);
     expect(m['manifest_version']).toBe(3);
-    expect([...(m['permissions'] as string[])].sort()).toEqual(['contextMenus', 'nativeMessaging', 'scripting', 'storage']);
+    expect([...(m['permissions'] as string[])].sort()).toEqual(['contextMenus', 'nativeMessaging', 'scripting']);
     expect(m['optional_host_permissions']).toEqual(['https://*/*', 'http://*/*']);
     expect(m['host_permissions']).toBeUndefined();
     expect(m['content_scripts']).toBeUndefined();
@@ -38,10 +63,35 @@ describe('extension manifest', () => {
     expect(all).not.toContain('localhost');
   });
 
-  it('the two variants differ only in name and key', () => {
+  it('the variants differ only in name and key', () => {
     const strip = (v: Variant) => Object.fromEntries(Object.entries(buildManifest(v)).filter(([k]) => k !== 'name' && k !== 'key'));
-    expect(strip('installed')).toEqual(strip('dev'));
+    for (const v of allVariants) expect(strip(v)).toEqual(strip('installed'));
   });
+
+  it('store: the installed manifest without key (the Chrome Web Store keeps its own)', () => {
+    const { key, ...installed } = buildManifest('installed');
+    expect(key).toBeTruthy();
+    expect(buildManifest('store')).toEqual(installed);
+  });
+});
+
+describe('store package', () => {
+  const root = mkdtempSync(join(tmpdir(), 'd3skpaste-ext-store-'));
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+  it('zips the store build, manifest at the root, beside its folder', async () => {
+    const out = join(root, 'store');
+    await buildExtension('store', out);
+    const zipPath = storeZipPath(out);
+    expect(zipPath).toBe(join(root, `D3SKPASTE-${String(buildManifest('store')['version'])}-chrome-web-store.zip`));
+    const entries = readZip(readFileSync(zipPath));
+    for (const f of ['manifest.json', 'background.js', 'options.html', 'options.js', 'capture/content.js', 'icons/icon-128.png']) {
+      expect(entries.get(f), f).toEqual(readFileSync(join(out, f)));
+    }
+    const manifest = JSON.parse(entries.get('manifest.json')!.toString('utf8')) as Record<string, unknown>;
+    expect(manifest['key']).toBeUndefined();
+    expect(manifest['name']).toBe('D3SKPASTE');
+  }, 120_000);
 });
 
 describe('extension build', () => {

@@ -207,12 +207,26 @@ public sealed class SystemHttp : IHttp, IDisposable
             var body = await ReadAsync(response.Content, request.MaxResponseBytes, limit.Token).ConfigureAwait(false);
             return new HttpResponse((int)response.StatusCode, HeadersOf(response), body);
         }
-        catch (Exception e) when (e is HttpRequestException or IOException
-            || (e is OperationCanceledException && !cancellationToken.IsCancellationRequested))
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new AppException(ErrorCode.ServerUnreachable);
+            throw new AppException(ErrorCode.ServerUnreachable, $"no answer within {request.Timeout.TotalSeconds:0} seconds");
+        }
+        catch (Exception e) when (e is HttpRequestException or IOException)
+        {
+            throw new AppException(ErrorCode.ServerUnreachable, UnreachableDetail(e));
         }
     }
+
+    // The cause in fixed words: the exception text can hold the address, so it is never passed on.
+    internal static string? UnreachableDetail(Exception e) => (e as HttpRequestException)?.HttpRequestError switch
+    {
+        HttpRequestError.NameResolutionError => "the server name was not found (DNS); a company server may need the VPN",
+        HttpRequestError.ConnectionError => "the connection was refused or dropped",
+        HttpRequestError.SecureConnectionError => "the secure connection (TLS) failed; the server certificate may not be trusted",
+        HttpRequestError.ProxyTunnelError => "the proxy refused the connection",
+        HttpRequestError.InvalidResponse or HttpRequestError.ResponseEnded => "the server closed the connection or answered in a broken way",
+        _ => null,
+    };
 
     public void Dispose() => _client.Dispose();
 

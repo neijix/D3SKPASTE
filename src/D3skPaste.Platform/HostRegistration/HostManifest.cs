@@ -9,7 +9,7 @@ namespace D3skPaste.Platform.HostRegistration;
 /// <param name="MacFolder">Folder under <c>~/Library/Application Support</c> (forward slashes).</param>
 public sealed record HostBrowser(string Name, string WindowsKey, string MacFolder);
 
-/// <summary>The native messaging manifest of one identity: its host name and only its extension's origin.</summary>
+/// <summary>The native messaging manifest of one identity: its host name and only its extension's origins.</summary>
 public static class HostManifest
 {
     public static readonly IReadOnlyList<HostBrowser> Browsers =
@@ -22,7 +22,12 @@ public static class HostManifest
     private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
 
     /// <summary>The origin Chromium matches against the calling extension, with the trailing slash it requires.</summary>
-    public static string AllowedOrigin(Identity identity) => $"chrome-extension://{identity.ExtensionId}/";
+    public static string AllowedOrigin(Identity identity) => Origin(identity.ExtensionId);
+
+    /// <summary>Every origin the host accepts: the current extension's first, then those of older builds.</summary>
+    public static IReadOnlyList<string> AllowedOrigins(Identity identity) => [.. identity.ExtensionIds.Select(Origin)];
+
+    private static string Origin(string extensionId) => $"chrome-extension://{extensionId}/";
 
     /// <summary>The manifest text; <paramref name="path"/> is relative to the manifest on Windows, absolute on macOS.</summary>
     public static string Build(Identity identity, string path) => JsonSerializer.Serialize(
@@ -32,7 +37,7 @@ public static class HostManifest
             ["description"] = $"{identity.ExtensionName} native host",
             ["path"] = path,
             ["type"] = "stdio",
-            ["allowed_origins"] = new[] { AllowedOrigin(identity) },
+            ["allowed_origins"] = AllowedOrigins(identity),
         },
         Indented) + "\n";
 

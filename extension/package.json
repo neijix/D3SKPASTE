@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:store": "vite build --mode store",
     "typecheck": "node node_modules/typescript7/bin/tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run"
