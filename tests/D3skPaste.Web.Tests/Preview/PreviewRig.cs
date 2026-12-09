@@ -70,18 +70,25 @@ internal sealed class PreviewRig : IAsyncDisposable
         return rig;
     }
 
-    /// <summary>Calls the API; <paramref name="withSession"/> false sends neither cookie nor tab secret.</summary>
-    public async Task<(int Status, JsonElement Body)> CallAsync(HttpMethod method, string path, object? body = null, bool withSession = true)
+    /// <summary>
+    /// Calls the API; <paramref name="withSession"/> false sends neither cookie nor tab secret, <paramref name="withTabSecret"/>
+    /// false drops only the secret, <paramref name="origin"/> replaces the correct <c>Origin</c>.
+    /// </summary>
+    public async Task<(int Status, JsonElement Body)> CallAsync(
+        HttpMethod method, string path, object? body = null, bool withSession = true, bool withTabSecret = true, string? origin = null)
     {
         using var client = _app.GetTestClient();
         using var request = new HttpRequestMessage(method, path) { Content = body is null ? null : JsonContent.Create(body, body.GetType()) };
         var authority = $"127.0.0.1:{Identity.Current.Port}";
         request.Headers.Host = authority;
-        request.Headers.Add("Origin", "http://" + authority);
+        request.Headers.Add("Origin", origin ?? "http://" + authority);
         if (withSession)
         {
             request.Headers.Add("Cookie", $"{Identity.Current.SessionCookieName}={_signedIn["cookie"]}");
-            request.Headers.Add(ApiHeaders.TabSecret, _signedIn["tab"]);
+            if (withTabSecret)
+            {
+                request.Headers.Add(ApiHeaders.TabSecret, _signedIn["tab"]);
+            }
         }
 
         using var response = await client.SendAsync(request, TestContext.Current.CancellationToken);

@@ -31,6 +31,7 @@ namespace D3skPaste.Web;
 [JsonSerializable(typeof(RenderedResult))]
 [JsonSerializable(typeof(PreviewRequest))]
 [JsonSerializable(typeof(PreviewItem))]
+[JsonSerializable(typeof(KeptPreviewRender))]
 [JsonSerializable(typeof(CopyResult))]
 [JsonSerializable(typeof(AppInfo))]
 [JsonSerializable(typeof(AutostartRequest))]

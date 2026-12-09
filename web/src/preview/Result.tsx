@@ -23,6 +23,7 @@ export function Result({ item, copy, onCopy }: Props) {
           {copy.kind === 'copying' ? 'Copying…' : null}
           {copy.kind === 'done' ? `Copied ${countLabel(copy.shown)} to the clipboard.` : null}
         </span>
+        <a href={`/formats?preview=${encodeURIComponent(item.id)}`}>Adjust the format with this result</a>
       </div>
       {copy.kind === 'error' ? <ErrorNotice error={copy.error} /> : null}
     </div>

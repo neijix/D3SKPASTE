@@ -52,6 +52,9 @@ public sealed record PreviewRequest(string Input);
 /// <param name="ServerName">The server the input was routed to.</param>
 public sealed record PreviewItem(string Id, string? ServerName, RenderedResult Result);
 
+/// <summary>A kept preview's source rendered with a draft format: the source's kind and the result, never the source.</summary>
+public sealed record KeptPreviewRender(FormatKind Kind, RenderedResult Result);
+
 /// <summary>What the copy of a preview wrote.</summary>
 public sealed record CopyResult(int Shown, string? CutNote);
 

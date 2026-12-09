@@ -40,6 +40,16 @@ public static partial class FormatValidator
         return errors;
     }
 
+    /// <summary>Throws <see cref="ErrorCode.InvalidSettings"/> carrying the bare field-error paths when the format is invalid.</summary>
+    public static void RequireValid(JiraFormat format)
+    {
+        var errors = Validate(format);
+        if (errors.Count > 0)
+        {
+            throw new AppException(AppErrors.Of(ErrorCode.InvalidSettings) with { FieldErrors = errors });
+        }
+    }
+
     /// <summary>Validates both formats; paths are prefixed <c>single.</c> and <c>list.</c>.</summary>
     public static IReadOnlyList<FieldError> Validate(FormatSet set)
     {

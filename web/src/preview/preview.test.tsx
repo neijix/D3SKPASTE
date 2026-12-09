@@ -88,6 +88,16 @@ describe('preview page: submit and result', () => {
     expect(screen.getByText('Example: 2 issues')).toBeTruthy();
   });
 
+  it('links a ready result to the Formats page with its id, and only then', async () => {
+    net.fetch = async () => ok(201, item());
+    mount();
+    expect(screen.queryByRole('link', { name: 'Adjust the format with this result' })).toBeNull();
+    await submit('project = ABC');
+    const link = await screen.findByRole('link', { name: 'Adjust the format with this result' });
+    expect(link.getAttribute('href')).toBe('/formats?preview=p1');
+    expect(link.getAttribute('target')).toBeNull();
+  });
+
   it('shows the cut note', async () => {
     net.fetch = async () => ok(201, item({ cutNote: 'Showing 500 of 900 issues.' }));
     mount();

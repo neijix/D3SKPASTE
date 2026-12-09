@@ -131,4 +131,15 @@ public class FormatTests
 
         Assert.Equal("fields[0]", e.Path);
     }
+
+    [Fact]
+    public void Require_valid_throws_invalid_settings_with_bare_field_paths()
+    {
+        FormatValidator.RequireValid(FormatDefaults.List);
+
+        var e = Assert.Throws<AppException>(() => FormatValidator.RequireValid(FormatDefaults.List with { RowColor = "x" }));
+
+        Assert.Equal(ErrorCode.InvalidSettings, e.Error.Code);
+        Assert.Equal("rowColor", Assert.Single(e.Error.FieldErrors!).Path);
+    }
 }

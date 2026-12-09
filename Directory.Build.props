@@ -2,7 +2,7 @@
   <Import Project="$(MSBuildThisFileDirectory)Updater.props" />
   <!-- Single place for the version, product name and repository URL. -->
   <PropertyGroup>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <Product>D3SKPASTE</Product>
     <RepositoryUrl>https://github.com/neijix/D3SKPASTE</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

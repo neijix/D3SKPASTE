@@ -22,3 +22,8 @@ export const resetFormat = async (kind: FormatKind): Promise<FormatsState> =>
 
 export const renderSample = async (format: JiraFormat): Promise<RenderedResult> =>
   unwrap(await api.POST('/api/formats/sample', { body: { format } }));
+
+export type KeptPreviewRender = components['schemas']['KeptPreviewRender'];
+
+export const renderKept = async (id: string, format: JiraFormat): Promise<KeptPreviewRender> =>
+  unwrap(await api.POST('/api/previews/{id}/render', { params: { path: { id } }, body: { format } }));

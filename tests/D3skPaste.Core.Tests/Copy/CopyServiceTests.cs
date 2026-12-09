@@ -340,4 +340,102 @@ public class CopyServiceTests
         Assert.Equal(2, rig.Clipboard.Writes.Count);
         Assert.Contains("Bug", Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(many.Text)), StringComparison.Ordinal);
     }
+
+    [Fact]
+    public async Task A_kept_preview_keeps_the_source_that_renders_to_its_stored_result()
+    {
+        var rig = Rig.Make(r => IconOrSearch(r, CloudBase, true, "ABC-1", "ABC-2"), Cloud());
+        var format = rig.Settings.Data.Formats;
+
+        var single = await rig.Service.PreviewAsync(Text("ABC-1"), Ct);
+        var list = await rig.Service.PreviewAsync(Text("project = ABC"), Ct);
+        var table = await rig.Service.PreviewAsync(new CopyRequest(null, Samples.Table(), null), Ct);
+
+        var one = Assert.IsType<IssuePreviewSource>(single.Source);
+        Assert.Equal(FormatKind.Single, one.Kind);
+        Assert.Equal("ABC-1", one.Issue.Key);
+        Assert.NotNull(one.Icon);
+        Assert.Equal(single.Result, one.Render(format.Single));
+        var search = Assert.IsType<SearchPreviewSource>(list.Source);
+        Assert.Equal(FormatKind.List, search.Kind);
+        Assert.Equal("project = ABC", search.Jql);
+        Assert.Equal(Cloud().Name, search.Server.Name);
+        Assert.Equal(list.Result, search.Render(format.List));
+        var captured = Assert.IsType<TablePreviewSource>(table.Source);
+        Assert.Equal(FormatKind.List, captured.Kind);
+        Assert.Equal(table.Result, captured.Render(format.List));
+    }
+
+    [Fact]
+    public async Task A_preview_fetches_icons_the_saved_format_hides_and_copy_now_does_not()
+    {
+        var rig = Rig.Make(r => IconOrSearch(r, CloudBase, true, "ABC-1", "ABC-2"), Cloud());
+        rig.Format(f => new FormatSet(f.Single with { Icons = false }, f.List with { Icons = false }));
+        var icons = () => rig.Http.Requests.Count(r => r.Url.AbsolutePath.StartsWith("/icons/", StringComparison.Ordinal));
+
+        await rig.Service.CopyAsync(Text("ABC-1"), Ct);
+        await rig.Service.CopyAsync(Text("project = ABC"), Ct);
+        Assert.Equal(0, icons());
+
+        var single = await rig.Service.PreviewAsync(Text("ABC-1"), Ct);
+        Assert.Equal(1, icons());
+        var list = await rig.Service.PreviewAsync(Text("project = ABC"), Ct);
+        Assert.Equal(2, icons()); // type1 is cached by the icon service
+
+        Assert.NotNull(Assert.IsType<IssuePreviewSource>(single.Source).Icon);
+        Assert.Equal(2, Assert.IsType<SearchPreviewSource>(list.Source).Icons.Count);
+        var shown = rig.Settings.Data.Formats.Single with { Icons = true };
+        Assert.Contains("data:image/png;base64,", single.Source.Render(shown).Html, StringComparison.Ordinal);
+        Assert.DoesNotContain("data:image", single.Result.Html, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_failed_icon_never_fails_the_preview()
+    {
+        var rig = Rig.Make(
+            r => r.Url.AbsolutePath.StartsWith("/icons/", StringComparison.Ordinal) ? FakeHttp.Json(500, "{}") : Search(CloudBase, true, "ABC-1"),
+            Cloud());
+
+        var single = await rig.Service.PreviewAsync(Text("ABC-1"), Ct);
+        var list = await rig.Service.PreviewAsync(Text("project = ABC"), Ct);
+
+        Assert.Null(Assert.IsType<IssuePreviewSource>(single.Source).Icon);
+        Assert.Empty(Assert.IsType<SearchPreviewSource>(list.Source).Icons);
+        Assert.Contains("ABC-1", list.Result.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_kept_preview_renders_with_a_draft_without_any_request_or_change_to_the_stored_result()
+    {
+        var rig = Rig.Make(r => IconOrSearch(r, CloudBase, true, "ABC-1", "ABC-2"), Cloud());
+        var single = await rig.Service.PreviewAsync(Text("ABC-1"), Ct);
+        var table = await rig.Service.PreviewAsync(new CopyRequest(null, Samples.Table(), null), Ct);
+        var calls = rig.Http.Requests.Count;
+        var draft = rig.Settings.Data.Formats.Single with { Icons = true, Fields = [new FormatField(FieldIds.Key)] };
+
+        var changed = rig.Service.RenderPreview(single.Id, draft);
+        var same = rig.Service.RenderPreview(single.Id, rig.Settings.Data.Formats.Single);
+        var other = rig.Service.RenderPreview(table.Id, draft); // a draft of the other kind is not an error
+
+        Assert.Equal(FormatKind.Single, changed.Kind);
+        Assert.NotEqual(single.Result.Html, changed.Result.Html);
+        Assert.Equal(single.Result, same.Result);
+        Assert.Equal(FormatKind.List, other.Kind);
+        Assert.Equal(calls, rig.Http.Requests.Count);
+        Assert.Empty(rig.Clipboard.Writes);
+        Assert.Same(single.Result, rig.Service.GetPreview(single.Id).Result);
+    }
+
+    [Fact]
+    public async Task Rendering_a_kept_preview_refuses_an_unknown_id_and_an_invalid_draft()
+    {
+        var rig = Rig.Make(r => IconOrSearch(r, CloudBase, true, "ABC-1"), Cloud());
+        var item = await rig.Service.PreviewAsync(Text("ABC-1"), Ct);
+
+        var unknown = Assert.Throws<AppException>(() => rig.Service.RenderPreview("nope", FormatDefaults.Single));
+        Assert.Equal(ErrorCode.PreviewNotFound, unknown.Error.Code);
+        var bad = Assert.Throws<AppException>(() => rig.Service.RenderPreview(item.Id, FormatDefaults.Single with { HeaderColor = "red" }));
+        Assert.Equal(ErrorCode.InvalidSettings, bad.Error.Code);
+        Assert.Equal("headerColor", Assert.Single(bad.Error.FieldErrors!).Path);
+    }
 }

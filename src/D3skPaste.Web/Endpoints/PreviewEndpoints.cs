@@ -45,6 +45,12 @@ public static class PreviewEndpoints
             .Produces<CopyResult>()
             .ProducesApiProblems(StatusCodes.Status404NotFound, StatusCodes.Status503ServiceUnavailable);
 
+        group.MapPost("/{id}/render", (string id, FormatSampleRequest request, [FromServices] CopyService copy) =>
+                Guarded(() => Task.FromResult(Results.Ok(Render(copy.RenderPreview(id, request.Format))))))
+            .WithName("renderPreview")
+            .Produces<KeptPreviewRender>()
+            .ProducesApiProblems(StatusCodes.Status400BadRequest, StatusCodes.Status404NotFound);
+
         return group;
     }
 
@@ -74,6 +80,8 @@ public static class PreviewEndpoints
             return ApiProblems.Result(e.Error, SettingsLinkOf(e.Error.Code));
         }
     }
+
+    private static KeptPreviewRender Render(KeptRender kept) => new(kept.Kind, kept.Result);
 
     private static PreviewItem Item(StoredPreview stored) =>
         new(stored.Id, stored.ServerName, stored.Result);

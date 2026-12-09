@@ -1,4 +1,4 @@
-import { keepPreviousData, QueryClient, QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { ApiError } from '../api/client';
 import { ErrorNotice } from '../components/ErrorNotice';
@@ -6,6 +6,7 @@ import { Loading } from '../components/Loading';
 import {
   readFieldDefinitions,
   readFormats,
+  renderKept,
   renderSample,
   resetFormat,
   saveFormats,
@@ -18,6 +19,7 @@ import {
 } from './api';
 import { errorsByPath } from './fieldErrors';
 import { FormatEditor } from './FormatEditor';
+import { isExpired, usePreviewId, useKeptPreview } from './keptPreview';
 import { Preview } from './Preview';
 import './formats.css';
 
@@ -41,20 +43,28 @@ type SectionProps = {
   onChange: (next: JiraFormat) => void;
   onReset: () => void;
   busy: boolean;
+  keptId: string | null;
+  onExpired: () => void;
 };
 
-function FormatSection({ kind, title, format, definitions, saveErrors, onChange, onReset, busy }: SectionProps) {
+function FormatSection({ kind, title, format, definitions, saveErrors, onChange, onReset, busy, keptId, onExpired }: SectionProps) {
   const debounced = useDebounced(format, PREVIEW_DELAY_MS);
   const sample = useQuery({
-    queryKey: ['format-sample', kind, debounced],
-    queryFn: () => renderSample(debounced),
-    placeholderData: keepPreviousData,
+    queryKey: ['format-sample', kind, keptId, debounced],
+    queryFn: () => (keptId === null ? renderSample(debounced) : renderKept(keptId, debounced).then((r) => r.result)),
+    // Keep the previous result across draft edits, never across a change of the kept id (it would be the other source's HTML).
+    placeholderData: (previous, previousQuery) => (previousQuery?.queryKey[2] === keptId ? previous : undefined),
     retry: false,
     staleTime: Infinity,
   });
   // The last good result stays on screen while the draft is invalid (set during render: the documented pattern).
-  const [lastGood, setLastGood] = useState<RenderedResult | undefined>(undefined);
-  if (sample.data !== undefined && sample.data !== lastGood) setLastGood(sample.data);
+  const [lastGood, setLastGood] = useState<{ keptId: string | null; result: RenderedResult } | undefined>(undefined);
+  if (sample.data !== undefined && sample.data !== lastGood?.result) setLastGood({ keptId, result: sample.data });
+  const shown = sample.data ?? (lastGood?.keptId === keptId ? lastGood.result : undefined);
+  const expiredNow = keptId !== null && isExpired(sample.error);
+  useEffect(() => {
+    if (expiredNow) onExpired();
+  }, [expiredNow, onExpired]);
   const sampleErrors = errorsByPath(sample.error instanceof ApiError ? sample.error.problem.fieldErrors : null);
   const errors = new Map([...sampleErrors, ...saveErrors]);
   return (
@@ -62,7 +72,7 @@ function FormatSection({ kind, title, format, definitions, saveErrors, onChange,
       <h3 id={`format-${kind}`}>{title}</h3>
       <div className="formats-grid">
         <FormatEditor title={title} format={format} definitions={definitions} errors={errors} onChange={onChange} />
-        <Preview title={title} result={sample.data ?? lastGood} error={sample.error} pending={sample.isPending} />
+        <Preview title={title} result={shown} error={sample.error} pending={sample.isPending} kept={keptId !== null && shown !== undefined} />
       </div>
       <div className="formats-actions">
         <button type="button" disabled={busy} onClick={onReset}>
@@ -78,6 +88,7 @@ function FormatsForm({ initial, definitions }: { initial: FormatsState; definiti
   const [notice, setNotice] = useState<string | null>(initial.notice);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<unknown>(null);
+  const kept = useKeptPreview(usePreviewId(), initial.formats.list);
 
   const accept = (state: FormatsState, wasSaved: boolean) => {
     setDraft(state.formats);
@@ -116,6 +127,8 @@ function FormatsForm({ initial, definitions }: { initial: FormatsState; definiti
       }}
     >
       {notice ? <p role="status">{notice}</p> : null}
+      {kept.expired ? <p role="status">That preview expired — showing the sample.</p> : null}
+      {kept.error !== null ? <ErrorNotice error={kept.error} /> : null}
       <FormatSection
         kind="Single"
         title="Single link"
@@ -125,6 +138,8 @@ function FormatsForm({ initial, definitions }: { initial: FormatsState; definiti
         onChange={(next) => edit('single', next)}
         onReset={() => reset.mutate('Single')}
         busy={busy}
+        onExpired={kept.markExpired}
+        keptId={kept.kind === 'Single' ? kept.id : null}
       />
       <FormatSection
         kind="List"
@@ -135,6 +150,8 @@ function FormatsForm({ initial, definitions }: { initial: FormatsState; definiti
         onChange={(next) => edit('list', next)}
         onReset={() => reset.mutate('List')}
         busy={busy}
+        onExpired={kept.markExpired}
+        keptId={kept.kind === 'List' ? kept.id : null}
       />
       {saveError !== null ? <ErrorNotice error={saveError} /> : null}
       <div className="formats-actions">

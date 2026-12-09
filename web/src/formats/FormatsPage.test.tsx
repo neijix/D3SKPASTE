@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FormatsPage } from './index';
 
@@ -93,7 +94,11 @@ const samples = (calls: Call[], kind: string) =>
 const lastFormat = (calls: Call[], kind: string) => (samples(calls, kind).at(-1)!.body as { format: Format }).format;
 
 async function open() {
-  render(<FormatsPage />);
+  render(
+    <MemoryRouter initialEntries={['/formats']}>
+      <FormatsPage />
+    </MemoryRouter>,
+  );
   await screen.findByRole('heading', { name: 'Single link' });
 }
 
@@ -329,7 +334,11 @@ describe('FormatsPage preview refusals, reset and load errors', () => {
       'GET /api/formats': () =>
         json(500, { status: 500, title: 'Internal', code: 'Internal', message: 'Formats unreadable.', action: 'Restart the app.' }),
     });
-    render(<FormatsPage />);
+    render(
+    <MemoryRouter initialEntries={['/formats']}>
+      <FormatsPage />
+    </MemoryRouter>,
+  );
     expect((await screen.findByRole('alert')).textContent).toContain('Formats unreadable.');
   });
 });

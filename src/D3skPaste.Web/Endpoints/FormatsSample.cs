@@ -26,11 +26,7 @@ public static class FormatsSample
     /// <summary>Validates the format (bare field-error paths), then renders it with the renderer of its kind.</summary>
     public static RenderedResult Render(JiraFormat format)
     {
-        var errors = FormatValidator.Validate(format);
-        if (errors.Count > 0)
-        {
-            throw new AppException(AppErrors.Of(ErrorCode.InvalidSettings) with { FieldErrors = errors });
-        }
+        FormatValidator.RequireValid(format);
 
         return format.Kind == FormatKind.Single
             ? SingleRenderer.Render(Issues[0], format)
