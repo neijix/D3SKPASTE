@@ -1,0 +1,60 @@
+# The gate, in quiet mode, on GitHub-hosted runners. The source is checked out at the given commit
+# with a read-only deploy key; nothing else starts this workflow: the source repo's pre-push hook
+# dispatches it after a push, or by hand:
+#   gh workflow run ci.yml -f ref=<commit>
+# Windows blocks; Linux and macOS are reported but never fail the run (continue-on-error) until the
+# gate is green there. No push or pull_request trigger, so a fork can never read a secret. The log
+# holds one ok/FAIL line per step, the error codes and the failing test names, never the full output;
+# reproduce a failure locally with ./check.sh.
+name: ci
+run-name: ci ${{ inputs.ref }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Source commit to check'
+        type: string
+        required: true
+
+concurrency:
+  group: ci-${{ inputs.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os != 'windows-latest' }}
+    permissions: {}
+    # A hung test must end the job.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ secrets.SOURCE_REPO }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          ref: ${{ inputs.ref }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: source/global.json
+      - name: Gate (quiet)
+        run: ./check.sh --quiet
+        shell: bash
+        working-directory: source
+        env:
+          NuGetPackageSourceCredentials_github: Username=${{ github.repository_owner }};Password=${{ secrets.PACKAGES_READ_TOKEN }}
+          DOTNET_CLI_HOME: ${{ runner.temp }}/dotnet-home
+          NUGET_PACKAGES: ${{ runner.temp }}/nuget-packages
+          NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}/nuget-http
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          DOTNET_NOLOGO: '1'
